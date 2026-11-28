@@ -1,4 +1,8 @@
 TAILWIND := ./tailwindcss
+# Use a system Hugo if one exists (CI, Homebrew), otherwise the local binary in this repo.
+# Recursive (=) so a Hugo installed by hugo-install is picked up by later recipes.
+HUGO = $(shell command -v hugo 2>/dev/null || echo ./hugo)
+OPEN := $(shell command -v xdg-open 2>/dev/null || echo open)
 
 .PHONY: deps start build hugo-install tailwind-install tailwind-download watch tailwind-build cv dev-cv
 
@@ -6,16 +10,26 @@ TAILWIND := ./tailwindcss
 deps:
 	npm install
 
-# Install Hugo through Homebrew if it is not already available
+# Install Hugo if none is available: Homebrew on macOS, release binary into the repo on Linux
 hugo-install:
-	@if command -v hugo >/dev/null 2>&1; then \
+	@if command -v hugo >/dev/null 2>&1 || [ -x ./hugo ]; then \
 		exit 0; \
-	elif command -v brew >/dev/null 2>&1; then \
-		brew install hugo; \
-	else \
-		echo "Hugo is required: https://gohugo.io/installation/"; \
-		exit 1; \
-	fi
+	fi; \
+	case "$$(uname -s)-$$(uname -m)" in \
+		Darwin-*) \
+			if command -v brew >/dev/null 2>&1; then brew install hugo; exit $$?; fi; \
+			echo "Hugo is required: https://gohugo.io/installation/"; exit 1 ;; \
+		Linux-aarch64|Linux-arm64) platform="linux-arm64" ;; \
+		Linux-x86_64) platform="linux-amd64" ;; \
+		*) echo "Unsupported platform: $$(uname -s) $$(uname -m)"; exit 1 ;; \
+	esac; \
+	version=$$(curl -fsSLI -o /dev/null -w '%{url_effective}' \
+		https://github.com/gohugoio/hugo/releases/latest | sed 's#.*/v##'); \
+	echo "Installing Hugo extended $$version for $$platform..."; \
+	curl -fsSL \
+		"https://github.com/gohugoio/hugo/releases/download/v$$version/hugo_extended_$${version}_$$platform.tar.gz" \
+		| tar -xz hugo; \
+	chmod +x ./hugo
 
 # Download Tailwind CSS if the local standalone binary is missing
 tailwind-install:
@@ -36,14 +50,14 @@ tailwind-install:
 
 # Start Hugo server (including drafts) and watch Tailwind CSS for changes
 start: hugo-install tailwind-install
-	hugo server -D --poll 500ms & \
-	(sleep 2 && open http://localhost:1313/) & \
+	$(HUGO) server -D --poll 500ms & \
+	(sleep 2 && $(OPEN) http://localhost:1313/) & \
 	$(TAILWIND) -i ./assets/css/tailwind.css \
 		-o ./static/css/tailwind.css --watch
 
 # Build production site with minification
 build: hugo-install
-	HUGO_ENVIRONMENT=production hugo --minify
+	HUGO_ENVIRONMENT=production $(HUGO) --minify
 
 # Backwards-compatible alias
 tailwind-download: tailwind-install

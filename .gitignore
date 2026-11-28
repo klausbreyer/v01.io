@@ -4,5 +4,6 @@ public
 **/.DS_Store
 static/css/tailwind.css
 tailwindcss
+/hugo
 node_modules
 .claude/worktrees
