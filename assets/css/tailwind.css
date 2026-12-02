@@ -58,7 +58,7 @@
   margin-block: 2rem !important;
 }
 
-/* Align prose measure cleanly to the full 8-column reading track (~66-70ch) so metadata, text, figures, and code share one right edge. */
+/* Align prose measure cleanly to the full 8-column reading track (~66-70ch) so text, figures, and code share one right edge. */
 .prose > p:not(.media):not(:has(> img)),
 .prose > ul:not(.reel-list),
 .prose > ol,

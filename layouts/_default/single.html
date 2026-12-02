@@ -10,12 +10,12 @@
 {{ $isSpeaking := eq .File.Dir "pages/speaking/" }}
 {{ $hasToc := and (or $isPost $isCv $isSpeaking) (in .TableOfContents "<li") }}
 <article class='{{.File.Dir }} {{.File.BaseFileName}}{{ if $isSpeaking }} page-speaking{{ end }}{{ if $isCv }} page-cv{{ end }} container-site print:px-0'>
-  <header class="grid lg:grid-cols-12 lg:gap-x-12">
-    <h1 class="min-w-0 font-display font-bold leading-[1.04] tracking-[-0.015em] text-strong text-balance lg:col-span-12 print:text-black {{ if $isPost }}text-[2.125rem] sm:text-[2.5rem] lg:text-[2.75rem]{{ else }}text-4xl{{ end }}">{{ .Title }}</h1>
+  <header>
+    <h1 class="font-display font-bold leading-[1.04] tracking-[-0.015em] text-strong text-balance print:text-black {{ if $isPost }}text-[2.125rem] sm:text-[2.5rem] lg:text-[2.75rem]{{ else }}text-4xl{{ end }}">{{ .Title }}</h1>
 
-    {{/* Metadata row for blog posts: stays aligned to the 8-column reading track directly under H1. */}}
+    {{/* Metadata row for blog posts: full container width under H1 so the translation link aligns to the right edge, matching list pages. */}}
     {{ if $isPost }}
-    <ul class="mt-2.5 flex min-w-0 flex-wrap items-baseline gap-x-4 gap-y-1 font-display text-[1rem] text-muted sm:mt-4 lg:col-span-8 print:hidden">
+    <ul class="mt-2.5 flex flex-wrap items-baseline gap-x-4 gap-y-1 font-display text-[1rem] text-muted sm:mt-4 print:hidden">
       <li>
         <time class="font-semibold tabular-nums" datetime='{{ .Date.Format "2006-01-02" }}'>{{ .Date.Format "Jan 2, 2006" }}</time>
       </li>
