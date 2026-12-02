@@ -11,7 +11,7 @@ tags:
   - startups
 image: "2023-12-05-how-to-strategize.jpg"
 social: "https://www.linkedin.com/posts/klaus-breyer_how-to-strategize-klaus-breyer-activity-7178754005597102080-s-mZ"
-categories: ["Leadership"]
+categories: ["Strategy"]
 ---
 
 ![](2023-12-05-how-to-strategize.jpg)

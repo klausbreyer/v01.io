@@ -17,7 +17,7 @@ tags:
     "Strategic Planning",
     "Product Development",
   ]
-categories: ["Product"]
+categories: ["Strategy"]
 ---
 
 ![](2016-12-20-Sliding-Window-2.png)
