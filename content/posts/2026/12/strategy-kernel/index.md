@@ -13,6 +13,7 @@ linkedin: |
   Try it in review mode on your current strategy and see which policies survive. :)
 
   Link in the comments.
+social: https://lnkd.in/p/dqujCGgA
 ---
 
 Writing a good strategy alone is hard. Asking an LLM to write one for you usually makes it worse: lofty goals disguised as decisions, policies nobody would disagree with, invented numbers, and zero pushback.
