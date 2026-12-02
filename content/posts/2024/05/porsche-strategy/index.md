@@ -3,7 +3,7 @@ title: "Driving Innovation Like Porsche: The Stair-Step Method of Product & Tech
 date: 2024-05-27
 aliases:
   - /posts/2024-porsche-strategy/
-categories: ["Product"]
+categories: ["Strategy"]
 ---
 
 In a YouTube video, [I learned about Porsche's strategy](https://www.youtube.com/watch?v=k0OZ2hhoEkY) for managing innovation. They use a decimal point system for model releases. Instead of launching entirely new cars, Porsche introduces a ".1" model with an updated design but the previous generation's engine. A few years later, they release a ".2" model with the same body and interior but a new engine.

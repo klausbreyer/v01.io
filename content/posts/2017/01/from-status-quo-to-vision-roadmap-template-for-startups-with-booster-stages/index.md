@@ -17,7 +17,7 @@ tags:
     "Flexibility",
     "Investment",
   ]
-categories: ["Product"]
+categories: ["Strategy"]
 ---
 
 ![](2016-12-21-Roadmap.png)
