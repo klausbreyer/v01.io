@@ -14,8 +14,10 @@ unsafe= true
 languageCode = 'en'
 defaultContentLanguage = 'en'
 [languages]
-  [languages.de]
   [languages.en]
+    weight = 1
+  [languages.de]
+    weight = 2
 
 [permalinks]
   posts = '/posts/:year/:month/:contentbasename/'

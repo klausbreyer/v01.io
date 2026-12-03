@@ -35,12 +35,17 @@ jobs:
           extended: true
 
       - name: Build
-        run: make build
+        run: |
+          make build
+          # Stage outside the git repo so Bunny CLI uses a content-hash deploy ID
+          # instead of the git short SHA, preventing live-deploy conflicts on re-runs.
+          rm -rf "${{ runner.temp }}/public"
+          mv public "${{ runner.temp }}/public"
 
       - name: Publish site
         uses: BunnyWay/actions/deploy-site@931a74b9c45ea9f9f01435fbbf1649830e67d3b3 # deploy-site_0.1.2
         with:
           site: v01-io
-          directory: public
+          directory: ${{ runner.temp }}/public
           api_key: ${{ secrets.BUNNYNET_API_KEY }}
           cli_version: "0.19.0"

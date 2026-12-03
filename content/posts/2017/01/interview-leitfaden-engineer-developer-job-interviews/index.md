@@ -6,7 +6,7 @@ aliases:
   - /posts/2017-interview-leitfaden-engineer-developer-job-interviews/
 publishdate: 2017-01-18T08:58:10+01:00
 lastmod: 2021-06-29T10:40:26+02:00
-tags: ["interview", "hr", "job interview"]
+tags: ["interview", "HR", "job interview"]
 categories: ["Leadership"]
 ---
 
