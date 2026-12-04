@@ -1,6 +1,6 @@
-TAILWIND := ./tailwindcss
-# Use a system Hugo if one exists (CI, Homebrew), otherwise the local binary in this repo.
-# Recursive (=) so a Hugo installed by hugo-install is picked up by later recipes.
+# Use a system binary if one exists (CI, Homebrew, ~/.local/bin), otherwise the local binary in this repo.
+# Recursive (=) so binaries installed by *-install are picked up by later recipes.
+TAILWIND = $(shell command -v tailwindcss 2>/dev/null || echo ./tailwindcss)
 HUGO = $(shell command -v hugo 2>/dev/null || echo ./hugo)
 OPEN := $(shell command -v xdg-open 2>/dev/null || echo open)
 
@@ -31,25 +31,26 @@ hugo-install:
 		| tar -xz hugo; \
 	chmod +x ./hugo
 
-# Download Tailwind CSS if the local standalone binary is missing
+# Download Tailwind CSS if none is available in PATH or locally
 tailwind-install:
-	@if [ ! -x "$(TAILWIND)" ]; then \
-		case "$$(uname -s)-$$(uname -m)" in \
-			Darwin-arm64) platform="macos-arm64" ;; \
-			Darwin-x86_64) platform="macos-x64" ;; \
-			Linux-aarch64|Linux-arm64) platform="linux-arm64" ;; \
-			Linux-x86_64) platform="linux-x64" ;; \
-			*) echo "Unsupported platform: $$(uname -s) $$(uname -m)"; exit 1 ;; \
-		esac; \
-		echo "Installing Tailwind CSS for $$platform..."; \
-		curl -fsSL \
-			-o "$(TAILWIND)" \
-			"https://github.com/tailwindlabs/tailwindcss/releases/latest/download/tailwindcss-$$platform"; \
-		chmod +x "$(TAILWIND)"; \
-	fi
+	@if command -v tailwindcss >/dev/null 2>&1 || [ -x ./tailwindcss ]; then \
+		exit 0; \
+	fi; \
+	case "$$(uname -s)-$$(uname -m)" in \
+		Darwin-arm64) platform="macos-arm64" ;; \
+		Darwin-x86_64) platform="macos-x64" ;; \
+		Linux-aarch64|Linux-arm64) platform="linux-arm64" ;; \
+		Linux-x86_64) platform="linux-x64" ;; \
+		*) echo "Unsupported platform: $$(uname -s) $$(uname -m)"; exit 1 ;; \
+	esac; \
+	echo "Installing Tailwind CSS for $$platform..."; \
+	curl -fsSL \
+		-o ./tailwindcss \
+		"https://github.com/tailwindlabs/tailwindcss/releases/latest/download/tailwindcss-$$platform"; \
+	chmod +x ./tailwindcss
 
 # Start Hugo server (including drafts) and watch Tailwind CSS for changes
-start: hugo-install tailwind-install
+start: hugo-install tailwind-build
 	$(HUGO) server -D --poll 500ms & \
 	(sleep 2 && $(OPEN) http://localhost:1313/) & \
 	$(TAILWIND) -i ./assets/css/tailwind.css \
