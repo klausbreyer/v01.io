@@ -1,16 +1,21 @@
-TAILWIND := ./tailwindcss
-# Use a system Hugo if one exists (CI, Homebrew), otherwise the local binary in this repo.
-# Recursive (=) so a Hugo installed by hugo-install is picked up by later recipes.
-HUGO = $(shell command -v hugo 2>/dev/null || echo ./hugo)
-OPEN := $(shell command -v xdg-open 2>/dev/null || echo open)
+BIN_DIR ?= $(HOME)/.local/bin
+export PATH := $(BIN_DIR):$(PATH)
 
-.PHONY: deps start build hugo-install tailwind-install tailwind-download watch tailwind-build cv dev-cv
+# Use system/BIN_DIR binaries when available, otherwise fall back to legacy repo-local binaries.
+# Recursive (=) so binaries installed by hugo-install/tailwind-install are picked up by later recipes.
+TAILWIND = $(shell PATH="$(BIN_DIR):$$PATH" command -v tailwindcss 2>/dev/null || echo ./tailwindcss)
+HUGO = $(shell PATH="$(BIN_DIR):$$PATH" command -v hugo 2>/dev/null || echo ./hugo)
+OPEN := $(shell command -v xdg-open 2>/dev/null || echo open)
+PORT ?= 1314
+BIND ?= 127.0.0.1
+
+.PHONY: deps start serve build hugo-install tailwind-install tailwind-download watch tailwind-build cv dev-cv
 
 # Install dependencies (only once)
 deps:
 	npm install
 
-# Install Hugo if none is available: Homebrew on macOS, release binary into the repo on Linux
+# Install Hugo if none is available: Homebrew on macOS, shared binary in BIN_DIR on Linux
 hugo-install:
 	@if command -v hugo >/dev/null 2>&1 || [ -x ./hugo ]; then \
 		exit 0; \
@@ -25,28 +30,31 @@ hugo-install:
 	esac; \
 	version=$$(curl -fsSLI -o /dev/null -w '%{url_effective}' \
 		https://github.com/gohugoio/hugo/releases/latest | sed 's#.*/v##'); \
-	echo "Installing Hugo extended $$version for $$platform..."; \
+	echo "Installing Hugo extended $$version for $$platform into $(BIN_DIR)..."; \
+	mkdir -p "$(BIN_DIR)"; \
 	curl -fsSL \
 		"https://github.com/gohugoio/hugo/releases/download/v$$version/hugo_extended_$${version}_$$platform.tar.gz" \
-		| tar -xz hugo; \
-	chmod +x ./hugo
+		| tar -xz -C "$(BIN_DIR)" hugo; \
+	chmod +x "$(BIN_DIR)/hugo"
 
-# Download Tailwind CSS if the local standalone binary is missing
+# Download Tailwind CSS standalone binary into BIN_DIR if missing
 tailwind-install:
-	@if [ ! -x "$(TAILWIND)" ]; then \
-		case "$$(uname -s)-$$(uname -m)" in \
-			Darwin-arm64) platform="macos-arm64" ;; \
-			Darwin-x86_64) platform="macos-x64" ;; \
-			Linux-aarch64|Linux-arm64) platform="linux-arm64" ;; \
-			Linux-x86_64) platform="linux-x64" ;; \
-			*) echo "Unsupported platform: $$(uname -s) $$(uname -m)"; exit 1 ;; \
-		esac; \
-		echo "Installing Tailwind CSS for $$platform..."; \
-		curl -fsSL \
-			-o "$(TAILWIND)" \
-			"https://github.com/tailwindlabs/tailwindcss/releases/latest/download/tailwindcss-$$platform"; \
-		chmod +x "$(TAILWIND)"; \
-	fi
+	@if command -v tailwindcss >/dev/null 2>&1 || [ -x ./tailwindcss ]; then \
+		exit 0; \
+	fi; \
+	case "$$(uname -s)-$$(uname -m)" in \
+		Darwin-arm64) platform="macos-arm64" ;; \
+		Darwin-x86_64) platform="macos-x64" ;; \
+		Linux-aarch64|Linux-arm64) platform="linux-arm64" ;; \
+		Linux-x86_64) platform="linux-x64" ;; \
+		*) echo "Unsupported platform: $$(uname -s) $$(uname -m)"; exit 1 ;; \
+	esac; \
+	echo "Installing Tailwind CSS for $$platform into $(BIN_DIR)..."; \
+	mkdir -p "$(BIN_DIR)"; \
+	curl -fsSL \
+		-o "$(BIN_DIR)/tailwindcss" \
+		"https://github.com/tailwindlabs/tailwindcss/releases/latest/download/tailwindcss-$$platform"; \
+	chmod +x "$(BIN_DIR)/tailwindcss"
 
 # Start Hugo server (including drafts) and watch Tailwind CSS for changes
 start: hugo-install tailwind-install
@@ -55,8 +63,12 @@ start: hugo-install tailwind-install
 	$(TAILWIND) -i ./assets/css/tailwind.css \
 		-o ./static/css/tailwind.css --watch
 
-# Build production site with minification
-build: hugo-install
+# Build Tailwind CSS and start Hugo server on a custom port (for worktrees and previews)
+serve: hugo-install tailwind-build
+	$(HUGO) server -D --port $(PORT) --bind $(BIND) $(if $(BASE_URL),--baseURL $(BASE_URL) --appendPort=false,)
+
+# Build production site with minification (includes Tailwind CSS)
+build: hugo-install tailwind-build
 	HUGO_ENVIRONMENT=production $(HUGO) --minify
 
 # Backwards-compatible alias
