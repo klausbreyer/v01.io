@@ -8,7 +8,7 @@ linkedin: |
 
   My view, or better, the problem: every SaaS tool is building its own agent right now. Each one stops at the border of its platform, and every one competes with Claude and ChatGPT. With a small budget, you lose.
 
-  I brought one appeal to startups and public authorities alike: build good MCP servers, not agents. Let users bring their own agent.
+  I brought one appeal to enterprises present and authorities alike: build good MCP servers, not agents. Let users bring their own agent.
 
   Yes, we also need to build better agents in the EU, but that is a separate topic. Not for this room.
 
