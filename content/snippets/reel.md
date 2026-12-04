@@ -1,55 +1,15 @@
-## Podcasts
-
-<ul class="not-prose reel-list">
-  <li class="reel-year-head">2025</li>
-  <li class="reel-row">
-    <a class="reel-title" href="/de/posts/2025/08/meinscrumistkaputt/">Mein Scrum ist kaputt! Folge 138: Shape Up (mit Klaus Breyer)</a>
-    <span class="reel-lang">DE</span>
-  </li>
-  <li class="reel-row">
-    <a class="reel-title" href="/posts/2025/07/techlead-journal-move-fast-break-silos/">Tech Lead Journal - #224 Move Fast, Break Silos: Leadership for Interdisciplinary Teams</a>
-    <span class="reel-lang">EN</span>
-  </li>
-  <li class="reel-row">
-    <a class="reel-title" href="/de/posts/2025/03/pixels-profits-edding-goes-tech/">Pixels + Profit: Stifte waren gestern, Edding goes Tech</a>
-    <span class="reel-lang">DE</span>
-  </li>
-  <li class="reel-row">
-    <a class="reel-title" href="/posts/2025/03/agileway-agile-prague/">#AgileWay: Interdisciplinary Teams</a>
-    <span class="reel-lang">EN</span>
-  </li>
-  <li class="reel-row">
-    <a class="reel-title" href="/de/posts/2025/02/systemisch-agil/">Systemisch - Agil: Agile für interdisziplinäre Teams</a>
-    <span class="reel-lang">DE</span>
-  </li>
-  <li class="reel-row">
-    <a class="reel-title" href="/de/posts/2025/01/product-masterclass-edding/">Product Masterclass: B2B SaaS bei edding - mit interdisziplinären Teams</a>
-    <span class="reel-lang">DE</span>
-  </li>
-  <li class="reel-row">
-    <a class="reel-title" href="https://www.youtube.com/watch?v=TioXYWRmZZI" target="_blank" rel="noopener">Empowered Product Teams bei edding mit Klaus Breyer</a>
-    <span class="reel-lang">DE</span>
-  </li>
-  <li class="reel-year-head">2023</li>
-  <li class="reel-row">
-    <a class="reel-title" href="https://shapersbuilders.transistor.fm/episodes/building-tools-for-shape-up-klaus-breyer-matt-lane-co-founders-of-dumplink" target="_blank" rel="noopener">Building Tools for Shape Up - Klaus Breyer &amp; Matt Lane, Co-founders of Dumplink</a>
-    <span class="reel-lang">EN</span>
-  </li>
-  <li class="reel-year-head">2022</li>
-  <li class="reel-row">
-    <a class="reel-title" href="https://superdev.club/podcasts/shape-up/" target="_blank" rel="noopener">Shape Up - Für alle, die Scrum nicht mögen - mit Klaus Breyer</a>
-    <span class="reel-lang">DE</span>
-  </li>
-  <li class="reel-year-head">2015</li>
-  <li class="reel-row">
-    <a class="reel-title" href="https://superdev.club/podcasts/shape-up/" target="_blank" rel="noopener">WhatsApp für Unternehmen - Macht das Sinn?</a>
-    <span class="reel-lang">DE</span>
-  </li>
-</ul>
-
 ## Talks
 
 <ul class="not-prose reel-list">
+  <li class="reel-year-head">2026</li>
+  <li class="reel-row">
+    <a class="reel-title" href="/posts/2026/12/din-agentic-ai/">DIN Agentic AI Standardization - Stop Building Agents Into Products!</a>
+    <span class="reel-lang">DE</span>
+  </li>
+  <li class="reel-row">
+    <a class="reel-title" href="/posts/2026/11/codetalks/">code.talks Hamburg: AI Is Breaking Down Silos - A Field Guide to Transforming Teams</a>
+    <span class="reel-lang">EN</span>
+  </li>
   <li class="reel-year-head">2025</li>
   <li class="reel-row">
     <a class="reel-title" href="/posts/2025/11/mlweek/">ML Week Europe: Bridging the AI-UX Gap in B2B SaaS through Interdisciplinary Collaboration</a>
@@ -132,6 +92,55 @@
   <li class="reel-year-head">2011</li>
   <li class="reel-row">
     <a class="reel-title" href="http://de.slideshare.net/klausbreyer/fixing-facebook-api" target="_blank" rel="noopener">Fixing Facebook API - Die schönsten Workarounds</a>
+    <span class="reel-lang">DE</span>
+  </li>
+</ul>
+
+## Podcasts
+
+<ul class="not-prose reel-list">
+  <li class="reel-year-head">2025</li>
+  <li class="reel-row">
+    <a class="reel-title" href="/de/posts/2025/08/meinscrumistkaputt/">Mein Scrum ist kaputt! Folge 138: Shape Up (mit Klaus Breyer)</a>
+    <span class="reel-lang">DE</span>
+  </li>
+  <li class="reel-row">
+    <a class="reel-title" href="/posts/2025/07/techlead-journal-move-fast-break-silos/">Tech Lead Journal - #224 Move Fast, Break Silos: Leadership for Interdisciplinary Teams</a>
+    <span class="reel-lang">EN</span>
+  </li>
+  <li class="reel-row">
+    <a class="reel-title" href="/de/posts/2025/03/pixels-profits-edding-goes-tech/">Pixels + Profit: Stifte waren gestern, Edding goes Tech</a>
+    <span class="reel-lang">DE</span>
+  </li>
+  <li class="reel-row">
+    <a class="reel-title" href="/posts/2025/03/agileway-agile-prague/">#AgileWay: Interdisciplinary Teams</a>
+    <span class="reel-lang">EN</span>
+  </li>
+  <li class="reel-row">
+    <a class="reel-title" href="/de/posts/2025/02/systemisch-agil/">Systemisch - Agil: Agile für interdisziplinäre Teams</a>
+    <span class="reel-lang">DE</span>
+  </li>
+  <li class="reel-row">
+    <a class="reel-title" href="/de/posts/2025/01/product-masterclass-edding/">Product Masterclass: B2B SaaS bei edding - mit interdisziplinären Teams</a>
+    <span class="reel-lang">DE</span>
+  </li>
+  <li class="reel-row">
+    <a class="reel-title" href="https://www.youtube.com/watch?v=TioXYWRmZZI" target="_blank" rel="noopener">Empowered Product Teams bei edding mit Klaus Breyer</a>
+    <span class="reel-lang">DE</span>
+  </li>
+  <li class="reel-year-head">2023</li>
+  <li class="reel-row">
+    <a class="reel-title" href="https://shapersbuilders.transistor.fm/episodes/building-tools-for-shape-up-klaus-breyer-matt-lane-co-founders-of-dumplink" target="_blank" rel="noopener">Building Tools for Shape Up - Klaus Breyer &amp; Matt Lane, Co-founders of Dumplink</a>
+    <span class="reel-lang">EN</span>
+  </li>
+  <li class="reel-year-head">2022</li>
+  <li class="reel-row">
+    <a class="reel-title" href="https://superdev.club/podcasts/shape-up/" target="_blank" rel="noopener">Shape Up - Für alle, die Scrum nicht mögen - mit Klaus Breyer</a>
+    <span class="reel-lang">DE</span>
+  </li>
+  <li class="reel-year-head">2015</li>
+  <li class="reel-row">
+    <a class="reel-title" href="https://superdev.club/podcasts/shape-up/" target="_blank" rel="noopener">WhatsApp für Unternehmen - Macht das Sinn?</a>
     <span class="reel-lang">DE</span>
   </li>
 </ul>
