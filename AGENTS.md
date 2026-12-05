@@ -4,12 +4,14 @@
 
 - Never use em dashes (U+2014) or en dashes (U+2013) in any output: not in posts, commit messages, PR descriptions, or chat. Use a plain hyphen `-` with spaces around it, commas, colons, parentheses, or separate sentences instead.
 - Never create a Git commit unless the user explicitly asks for it.
-- Work directly in this repository, not in a Git worktree. This overrides the global worktree instructions. Check out branches here with `git checkout`, do not create worktrees under `../worktrees/`.
-- Never start a dev server on port 1313. That port is reserved for Klaus' own Hugo server. Use a different port, for example `hugo server -D --port 1314`.
+- Never work on `main`. Follow the global worktree location and session rules: a worktree lives at `../worktrees/v01.io/<branch>`.
+- Use `content/<slug>` as the branch name for a post, and a short name for anything else.
+- Keep at most ten registered worktrees. Never force a removal, and never remove a dirty or unintegrated one. If you cannot get under the limit safely, ask what to remove.
+- Never start a dev server on port 1313. That port is reserved for Klaus' own Hugo server. Every worktree runs its own server on a free port of its own, for example `hugo server -D --port 1314`.
 
 ## Before writing or editing a blog post
 
-**Re-read this `AGENTS.md` from disk first, every time.** Klaus edits it directly in his editor between turns to refine conventions (frontmatter, style rules, dash policy, categories, etc.), so the version loaded earlier in the conversation may be stale. This applies to any task that creates or modifies files under `content/posts/`. Not required for unrelated tasks (git, layout, config, conversation).
+**Re-read this `AGENTS.md` from disk first, every time.** Klaus edits it directly in his editor between turns to refine conventions (frontmatter, style rules, dash policy, categories, etc.), so the version loaded earlier in the conversation may be stale. He edits the copy in the main checkout (`~/versioned/v01.io/AGENTS.md`), so read that one, not the copy in your worktree. This applies to any task that creates or modifies files under `content/posts/`. Not required for unrelated tasks (git, layout, config, conversation).
 
 ## LinkedIn text in every reply
 
