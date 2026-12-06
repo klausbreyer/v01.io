@@ -7,7 +7,7 @@
 - Never work on `main`. Follow the global worktree location and session rules: a worktree lives at `../worktrees/v01.io/<branch>`.
 - Use `content/<slug>` as the branch name for a post, and a short name for anything else.
 - Keep at most ten registered worktrees. Never force a removal, and never remove a dirty or unintegrated one. If you cannot get under the limit safely, ask what to remove.
-- Never start a dev server on port 1313. That port is reserved for Klaus' own Hugo server. Every worktree runs its own server on a free port of its own, for example `hugo server -D --port 1314`.
+- Never start a dev server on port 1313. That port is reserved for Klaus' own Hugo server. Every worktree runs its own server on a free port of its own via the Makefile: `make serve PORT=1314` (plus `BASE_URL=https://...` when exposing via Tailscale). Always start dev servers through the Makefile instead of raw `hugo server`, because fresh worktrees do not contain the gitignored `static/css/tailwind.css` and `make serve` builds it first.
 
 ## Before writing or editing a blog post
 
@@ -124,10 +124,12 @@ Defined in `layouts/shortcodes/`:
 
 ## Build / dev commands
 
-- `make start` - run Hugo dev server + Tailwind watch (uses port 1313, which is reserved for Klaus; agents use `hugo server -D --port 1314` instead)
-- `make build` - production build (`HUGO_ENVIRONMENT=production hugo --minify`)
+- `make start` - run Hugo dev server + Tailwind watch (uses port 1313, which is reserved for Klaus)
+- `make serve PORT=1314` - build `static/css/tailwind.css` and start Hugo dev server on a custom port (supports `BASE_URL=https://...` and `BIND=...`; always use this in worktrees and previews instead of raw `hugo server`)
+- `make build` - build Tailwind CSS + production Hugo build (`HUGO_ENVIRONMENT=production hugo --minify`)
 - `make watch` - Tailwind watch only
 - `make tailwind-build` - minified Tailwind one-shot
+- `hugo-install` / `tailwind-install` install shared binaries into `~/.local/bin` once per machine so worktrees reuse them without re-downloading.
 
 ## Conventions when adding a new post
 
