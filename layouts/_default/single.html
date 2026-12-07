@@ -16,7 +16,7 @@
 
   {{ $tocHtml := .TableOfContents }}
   {{ if $isSpeaking }}
-    {{ $tocHtml = `<nav id="TableOfContents"><ul><li><a href="#podcasts">Podcasts</a></li><li><a href="#talks">Talks</a></li><li><a href="#book">Book</a></li><li><a href="#for-event-organizers">For Event Organizers</a></li></ul></nav>` | safeHTML }}
+    {{ $tocHtml = `<nav id="TableOfContents"><ul><li><a href="#talks">Talks</a></li><li><a href="#podcasts">Podcasts</a></li><li><a href="#book">Book</a></li><li><a href="#for-event-organizers">For Event Organizers</a></li></ul></nav>` | safeHTML }}
   {{ else if $isCv }}
     {{ $tocHtml = .TableOfContents | replaceRE `(<a href="#timeline">Timeline</a></li>)` `$1<li><a href="#skills">Skills</a></li>` | safeHTML }}
   {{ end }}

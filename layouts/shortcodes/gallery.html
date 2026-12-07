@@ -1,6 +1,6 @@
 {{- $class := "" -}}
 {{- $folder := "" -}}
-{{- $size := "2000x200" -}}
+{{- $size := "2000x200 q82" -}}
 {{- if .IsNamedParams -}}
 	{{- $class = .Get "class" -}}
 	{{- $folder = .Get "folder" -}}
@@ -9,25 +9,31 @@
 	{{- with .Get 1 -}}{{- $class = . -}}{{- end -}}
 {{- end -}}
 
-<p class="flex flex-wrap gap-2 {{ $class }}">
-	{{- if $folder -}}
-		{{- $pattern := printf "%s/*" $folder -}}
-		{{- range .Page.Resources.Match $pattern -}}
-			{{- if eq .MediaType.MainType "image" -}}
-				{{- $resized := .Fit $size -}}
-				<a href="{{ .RelPermalink }}" target="_blank" class="block">
-					<img src="{{ $resized.RelPermalink }}" alt="{{ .Name }}" class="max-w-xs transition-opacity hover:opacity-80" />
-				</a>
+{{- if $folder -}}
+<div class="not-prose my-6 flex flex-wrap gap-1.5 {{ $class }}">
+	{{- $pattern := printf "%s/*" $folder -}}
+	{{- range .Page.Resources.Match $pattern -}}
+		{{- if eq .MediaType.MainType "image" -}}
+			{{- $resized := .Fit $size -}}
+			{{- $full := . -}}
+			{{- if and (eq .MediaType.SubType "jpeg") (gt .Width 2000) -}}
+				{{- $full = .Fit "2000x2000 q85" -}}
 			{{- end -}}
+			<a href="{{ $full.RelPermalink }}" target="_blank" rel="noopener" class="block">
+				<img src="{{ $resized.RelPermalink }}" alt="{{ .Name }}" loading="lazy" class="h-[200px] w-auto outline outline-1 -outline-offset-1 outline-white/12 transition-opacity hover:opacity-85" />
+			</a>
 		{{- end -}}
-	{{- else -}}
-		{{- range (split (.Get 0) "|") -}}
-			{{- if . -}}
-				{{- $imageParts := split . "," -}}
-				<a href="{{ index $imageParts 0 }}" target="_blank" class="block">
-					<img src="{{ index $imageParts 1 }}" class="max-w-xs transition-opacity hover:opacity-80" />
-				</a>
-			{{- end -}}
+	{{- end -}}
+</div>
+{{- else -}}
+<p class="flex flex-wrap gap-2 {{ $class }}">
+	{{- range (split (.Get 0) "|") -}}
+		{{- if . -}}
+			{{- $imageParts := split . "," -}}
+			<a href="{{ index $imageParts 0 }}" target="_blank" rel="noopener" class="block">
+				<img src="{{ index $imageParts 1 }}" class="max-w-xs transition-opacity hover:opacity-80" />
+			</a>
 		{{- end -}}
 	{{- end -}}
 </p>
+{{- end -}}

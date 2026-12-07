@@ -2,7 +2,7 @@
 title: "DIN Agentic AI Standardization - Stop Building Agents Into Products!"
 date: 2026-12-04
 categories: ["Speaking"]
-image: preview.png
+image: preview.jpg
 linkedin: |
   I had the honor of representing the startup view at a DIN workshop on standardizing agentic AI.
 
@@ -18,6 +18,8 @@ linkedin: |
 ---
 
 I spoke at a DIN workshop on standardizing agentic AI, bringing the startup view.
+
+![DIN headquarters in Berlin](din-flags.jpg)
 
 My point: stop building agents into your product. Build a good MCP server instead.
 
@@ -73,7 +75,7 @@ Agents change every few months. Standardize the seam between systems instead:
 - **Identity:** on whose behalf does the agent act, and with which rights?
 - **Approval:** who approved what, traceable across system borders?
 
-![Build good MCP servers. Not agents. And if you build an agent, compete with Claude or ChatGPT.](preview.png)
+![Build good MCP servers. Not agents. And if you build an agent, compete with Claude or ChatGPT.](din-11-build-mcp-servers.png)
 
 If you still build an agent, ask yourself honestly: would you use your product's agent, or go straight back to Claude or ChatGPT?
 
@@ -88,6 +90,12 @@ Think about banking compliance. A banking standard does not define an encryption
 We need the same for agentic AI. Something that tells our customers: it is safe here, our agents are compliant.
 
 Right now, that standard does not exist. That is the gap worth filling.
+
+## Photos
+
+{{< gallery folder="photos" >}}
+
+See all photos from the workshop on [LinkedIn](https://www.linkedin.com/posts/physicalai-agenticai-ai-ugcPost-7535715415763705856-3wWA/).
 
 ## Slides
 

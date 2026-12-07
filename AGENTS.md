@@ -4,8 +4,10 @@
 
 - Never use em dashes (U+2014) or en dashes (U+2013) in any output: not in posts, commit messages, PR descriptions, or chat. Use a plain hyphen `-` with spaces around it, commas, colons, parentheses, or separate sentences instead.
 - Never create a Git commit unless the user explicitly asks for it.
-- Work directly in this repository, not in a Git worktree. This overrides the global worktree instructions. Check out branches here with `git checkout`, do not create worktrees under `../worktrees/`.
-- Never start a dev server on port 1313. That port is reserved for Klaus' own Hugo server. Use `make serve PORT=1314` (plus `BASE_URL=...` when exposing via Tailscale) so `static/css/tailwind.css` is built first; a fresh worktree does not contain that ignored file.
+- Never work on `main`. Follow the global worktree location and session rules: a worktree lives at `../worktrees/v01.io/<branch>`.
+- Use `content/<slug>` as the branch name for a post, and a short name for anything else.
+- Keep at most ten registered worktrees. Never force a removal, and never remove a dirty or unintegrated one. If you cannot get under the limit safely, ask what to remove.
+- Never start a dev server on port 1313. That port is reserved for Klaus' own Hugo server. Every worktree runs its own server on a free port of its own via the Makefile: `make serve PORT=1314` (plus `BASE_URL=https://...` when exposing via Tailscale). Always start dev servers through the Makefile instead of raw `hugo server`, because fresh worktrees do not contain the gitignored `static/css/tailwind.css` and `make serve` builds it first.
 
 ## Before writing or editing a blog post
 
@@ -123,7 +125,7 @@ Defined in `layouts/shortcodes/`:
 ## Build / dev commands
 
 - `make start` - run Hugo dev server + Tailwind watch (uses port 1313, which is reserved for Klaus)
-- `make serve PORT=1314` - build `static/css/tailwind.css` and start Hugo dev server on a custom port (supports `BASE_URL=https://...` and `BIND=...`; use this in worktrees and previews instead of raw `hugo server`)
+- `make serve PORT=1314` - build `static/css/tailwind.css` and start Hugo dev server on a custom port (supports `BASE_URL=https://...` and `BIND=...`; always use this in worktrees and previews instead of raw `hugo server`)
 - `make build` - build Tailwind CSS + production Hugo build (`HUGO_ENVIRONMENT=production hugo --minify`)
 - `make watch` - Tailwind watch only
 - `make tailwind-build` - minified Tailwind one-shot
