@@ -10,7 +10,11 @@
 {{- with $imageName := $page.Params.image -}}
   {{- $resource := $page.Resources.GetMatch $imageName -}}
   {{- with $resource -}}
-    {{- $image = .Permalink -}}
+    {{- if and (eq .MediaType.SubType "jpeg") (gt .Width 1600) -}}
+      {{- $image = (.Fit "1600x1600 q82").Permalink -}}
+    {{- else -}}
+      {{- $image = .Permalink -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
 

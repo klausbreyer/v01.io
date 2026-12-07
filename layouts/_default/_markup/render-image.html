@@ -1,5 +1,6 @@
 {{- $destination := .Destination | safeURL -}}
 {{- $imageSrc := $destination -}}
+{{- $linkSrc := $destination -}}
 {{- $page := .Page -}}
 
 {{- /* Check if destination is a relative path (not starting with / or http) */ -}}
@@ -9,19 +10,28 @@
   {{- $resource := $page.Resources.GetMatch $imageName -}}
   {{- if $resource -}}
     {{- $imageSrc = $resource.RelPermalink -}}
+    {{- $linkSrc = $resource.RelPermalink -}}
+    {{- if and (eq $resource.MediaType.SubType "jpeg") (gt $resource.Width 1600) -}}
+      {{- $imageSrc = ($resource.Fit "1600x1600 q82").RelPermalink -}}
+      {{- if gt $resource.Width 2000 -}}
+        {{- $linkSrc = ($resource.Fit "2000x2000 q85").RelPermalink -}}
+      {{- end -}}
+    {{- end -}}
   {{- else -}}
     {{- /* Preserve the original path when no local resource exists. */ -}}
     {{- $imageSrc = $destination -}}
+    {{- $linkSrc = $destination -}}
   {{- end -}}
 {{- end -}}
 
 {{- if .IsBlock -}}
 <figure class="prose-figure">
-  <a href="{{ $imageSrc }}" target="_blank" rel="noopener" class="block">
+  <a href="{{ $linkSrc }}" target="_blank" rel="noopener" class="block">
     <img
       src="{{ $imageSrc }}"
       alt="{{ .Text }}"
       {{- with .Title }} title="{{ . }}"{{- end }}
+      loading="lazy"
       class="markdown-image"
     />
   </a>
@@ -34,6 +44,7 @@
   src="{{ $imageSrc }}"
   alt="{{ .Text }}"
   {{- with .Title }} title="{{ . }}"{{- end }}
+  loading="lazy"
   class="markdown-image"
 />
 {{- end -}}
