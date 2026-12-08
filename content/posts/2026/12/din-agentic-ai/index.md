@@ -1,6 +1,6 @@
 ---
-title: "DIN Agentic AI Standardization - Stop Building Agents Into Products!"
-date: 2026-12-04
+title: "DIN Agentic AI Standardization - Skip the Protocol, Standardize the Trust"
+date: 2026-12-08
 categories: ["Speaking"]
 image: preview.jpg
 linkedin: |
@@ -27,9 +27,11 @@ We already have good technical standards for that. What we lack is a way for a t
 
 Every SaaS tool is shipping its own agent right now. Each one stops at the border of its platform, while the real work sits between systems. Worse, a product agent competes straight with Claude and ChatGPT, which already know the user, their company, and their other tools. On a small budget, you lose that fight.
 
+![The problem sits between the systems: CRM, CMS and Shop each have their own disconnected agent, with a human approving between them](din-03-between-systems.png)
+
 The split is simple: the agent belongs to the user, the MCP server belongs to the system. At [myo](https://myo.de), we chose not to build an agent for [formfix](https://myo-formfix.de). We put AI inside a visual UI and kept the architecture ready for MCP. The same logic holds for enterprises and German public authorities: build a clean interface, not another siloed agent.
 
-![Build good MCP servers. Not agents. And if you build an agent, compete with Claude or ChatGPT.](din-11-build-mcp-servers.png)
+![Agent and MCP Server: the agent belongs to the user and knows the person; the MCP server belongs to the system and knows data and rules](din-07-two-jobs-two-owners.png)
 
 ## We Already Have Good Technical Standards
 
@@ -45,11 +47,7 @@ Look at what happens the day we ship an MCP server at myo.
 
 Our customers in nursing homes will not audit our OAuth scopes, our permission model, or our server code. They want to know one thing: can we trust this connection with sensitive data?
 
-That is where a standards body like DIN can actually help. Skip the wire protocol. Define the criteria a tool promises when it offers an MCP server:
-
-- **Access:** the agent can do what the user can do, and nothing more.
-- **Identity:** every call shows who the agent acts for and with which rights.
-- **Approval:** sensitive actions require explicit approval and stay traceable across system borders.
+That is where a standards body like DIN can help: define clear criteria a tool promises when it offers an MCP server.
 
 ISO 27001 and PCI DSS work this way. They do not invent a new encryption algorithm. They require you to use recognized practices and prove it. Customers do not have to inspect every technical detail themselves. The standard carries the trust.
 
