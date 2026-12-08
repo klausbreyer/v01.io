@@ -1,6 +1,6 @@
 ---
 title: "DIN Agentic AI Standardization - Skip the Protocol, Standardize the Trust"
-date: 2026-12-08
+date: 2026-12-04
 categories: ["Speaking"]
 image: preview.jpg
 linkedin: |
