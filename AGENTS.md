@@ -111,6 +111,8 @@ Whenever going through an article again (re-reading, revising, polishing, or on 
 
 Do both of these every time, for every proofread, revision, or final pass before a post is done, without being asked.
 
+- **Sync Speaking entries**: whenever you edit a post that is referenced on the Speaking page (in `content/snippets/reel.md`), update its entry in `content/snippets/reel.md` (title, URL, language) and `lastmod` in `content/pages/speaking/index.md` in the same task.
+
 Fix what's clearly wrong. Flag anything ambiguous instead of silently rewriting voice.
 
 ## Common shortcodes

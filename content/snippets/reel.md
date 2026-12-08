@@ -3,7 +3,7 @@
 <ul class="not-prose reel-list">
   <li class="reel-year-head">2026</li>
   <li class="reel-row">
-    <a class="reel-title" href="/posts/2026/12/din-agentic-ai/">DIN Agentic AI Standardization - Stop Building Agents Into Products!</a>
+    <a class="reel-title" href="/posts/2026/12/din-agentic-ai/">DIN Agentic AI Standardization - Skip the Protocol, Standardize the Trust</a>
     <span class="reel-lang">DE</span>
   </li>
   <li class="reel-row">

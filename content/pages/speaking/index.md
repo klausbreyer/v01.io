@@ -1,7 +1,7 @@
 ---
 title: "Speaking"
 date: 2022-12-19
-lastmod: 2026-12-04
+lastmod: 2026-12-08
 image: code-talks-2026-02.jpg
 aliases:
   - /reel/
