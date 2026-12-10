@@ -14,16 +14,15 @@ linkedin: |
 
   It is live on the App Store if your kids like to color too.
 
-  App and details: https://www.abracolor.app
+  App and details: https://www.abracolor.app/en/
   The long version: https://www.v01.io/posts/2026/12/abracolor/
-  The German version: https://www.v01.io/de/posts/2026/12/abracolor/
 ---
 
 Whenever my kids wanted to color something specific, the job landed on me. I opened Google Images, typed "dinosaur riding a bicycle coloring page", and scrolled through garbage.
 
 What came back was almost always bad: low-resolution JPEGs, watermarks, Pinterest sign-up walls, grey shading that turned into mud on a home printer, or pages packed with tiny details meant for adults. And when one of them asked for a shark in sunglasses playing guitar, there was nothing to find at all.
 
-So I built [Abracolor](https://www.abracolor.app/). Instead of me searching the web, I gave my kids direct access to AI (with guardrails) so they can prompt their own coloring pages and print them right away.
+So I built [Abracolor](https://www.abracolor.app/en/). Instead of me searching the web, I gave my kids direct access to AI (with guardrails) so they can prompt their own coloring pages and print them right away.
 
 ![Three real coloring pages created by Abracolor: a dinosaur on a bicycle, a shark in sunglasses playing guitar, and a dragon baking a cake](preview.jpg)
 
@@ -35,7 +34,7 @@ A child holding an iPad or iPhone can use the whole app without help.
 - **Wait a few seconds, then print.** While the picture generates, a pencil draws on the blank sheet. Once the picture is ready, one tap prints a single grayscale page on any AirPrint printer. The app remembers the chosen printer and locks the print button for ten seconds after each tap, so no one accidentally prints fifteen copies.
 - **Reprint anytime from "My pictures".** Every finished coloring page stays on the device. Kids can open and reprint their favorites anytime, even offline or after using up their pictures for the day.
 
-![Abracolor on iPhone: the main screen with emoji ideas and a finished whale, the friendly content filter message, and the parent settings screen](screens-en.webp)
+![Abracolor on iPhone: the main screen with emoji ideas and a finished whale, the friendly content filter message, and the parent settings screen](screens.webp)
 
 ## Guardrails on two levels
 
