@@ -37,12 +37,6 @@ Giving young kids a prompt box needs two boundaries:
 - **Content filter.** Before drawing, `GPT-4.1 Mini` treats the child's text strictly as a subject suggestion, strips private names or contact details, and rejects anything scary, violent, hateful, dangerous, or inappropriate. Blocked wishes get a gentle reply (*"Try a friendly idea. How about an animal?"*) and do not count toward the daily limit.
 - **Daily limit.** Free starts with 3 pictures a day. Behind a math check, an optional subscription (€2.99/month or €10/year) lets parents set 1 to 100 pictures a day for the device. There is no unlimited tier. Only finished pictures count; failed runs and reprints never do.
 
-## What it is not
-
-Abracolor has no account, no ads, no tracking, no child profiles, and no coloring inside the app. The point is getting off the screen onto real paper with crayons.
-
-There are no style knobs either. A fixed prompt always asks for bold black outlines and big white shapes on plain white paper, without shading or watermarks.
-
 ## Stack and data
 
 The app is native SwiftUI for iPhone and iPad (iOS/iPadOS 18+, German and English). Your device handles dictation; Abracolor only receives text.
@@ -52,5 +46,3 @@ A small Go backend on Bunny Magic Containers forwards the wish, a random install
 ## Try it
 
 Abracolor is free on the [App Store](https://apps.apple.com/de/app/id6840386168), with details on [www.abracolor.app](https://www.abracolor.app/en/).
-
-How do you let your kids use AI, and which guardrails matter most to you?
