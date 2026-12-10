@@ -20,7 +20,7 @@ Whenever my kids wanted to color something specific, I ended up on Google Images
 
 So I built [Abracolor](https://www.abracolor.app/en/). Instead of searching Google, I gave my kids direct access to AI (with guardrails) so they can prompt and print their own coloring pages.
 
-![Three real coloring pages created by Abracolor: a dinosaur on a bicycle, a shark in sunglasses playing guitar, and a dragon baking a cake](preview.jpg)
+![Three real coloring pages created by Abracolor: a dinosaur on a bicycle, a shark in sunglasses playing guitar, and a dragon baking a cake](pages.jpg)
 
 ## How it works
 
@@ -28,7 +28,7 @@ So I built [Abracolor](https://www.abracolor.app/en/). Instead of searching Goog
 - **Print over AirPrint.** One tap sends a single grayscale page to your printer. Abracolor remembers the printer and locks the print button for ten seconds so nobody accidentally prints fifteen copies.
 - **Reprint anytime.** Finished pages stay on the device in "My pictures" for offline reprints.
 
-![Abracolor on iPhone: the main screen with emoji ideas and a finished whale, the friendly content filter message, and the parent settings screen](screens.webp)
+![Abracolor on iPhone: the main screen with emoji ideas and a finished whale, the friendly content filter message, and the parent settings screen](preview.jpg)
 
 ## Guardrails
 
