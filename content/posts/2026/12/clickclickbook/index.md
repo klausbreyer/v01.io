@@ -19,13 +19,13 @@ linkedin: |
 
   I am just putting it out there, give it a try. I have no plans to charge for it right now. If it actually gets used a lot, I might charge for hosting and AI later. Most side projects do not fail because of costs, they die unused ;) At least mine do. So here it is.
 
-  Hosting and AI are on me. Your data goes to Hetzner (Postgres), Bunny (hosting + S3), and OpenRouter -> Open Inference (AI).
+  Hosting and AI are on me. Your data goes to Hetzner (Postgres), Bunny (hosting + S3), and OpenRouter (AI).
 
   Attached is a short promo video (made by Gemini Neon).
 
   Try it: https://www.clickclickbook.com
   The long version: https://www.v01.io/posts/2026/12/clickclickbook/
-  The German version: https://www.v01.io/de/posts/2026/12/clickclickbook/
+social: https://lnkd.in/p/dBGyt3xG
 ---
 
 For about ten years I have been in charge of our photo books. At some point I started sending PDFs to a real print shop (like WIRmachenDRUCK) instead of using tools from Apple or CEWE. It is cheaper and gives you more freedom.
@@ -66,10 +66,12 @@ Albums stay online for 100 days. You can extend them for free or delete them any
 
 I have no plans to charge for it right now. If it actually gets used a lot, I might charge for hosting and AI later. Most side projects do not fail because of costs, they die unused ;) At least mine do.
 
-Until then, hosting and AI are on me. The app runs on Elixir, Phoenix LiveView, and Oban. Your data goes to Hetzner (Postgres), Bunny (hosting and S3 storage), and OpenRouter -> Open Inference (the vision model, with a local fallback if it is down).
+Until then, hosting and AI are on me. The app runs on Elixir, Phoenix LiveView, and Oban. Your data goes to Hetzner (Postgres), Bunny (hosting and S3 storage), and OpenRouter (the vision model, with a local fallback if it is down).
 
 ## Try it
 
-Head to [www.clickclickbook.com](https://www.clickclickbook.com/) (there is also a short promo video on the homepage, made by Gemini Neon) or jump straight into [make.clickclickbook.com](https://make.clickclickbook.com/).
+Head to [www.clickclickbook.com](https://www.clickclickbook.com/) or jump straight into [make.clickclickbook.com](https://make.clickclickbook.com/). Here is the 42-second promo video (made by Gemini Neon):
+
+{{< video src="promo.mp4" poster="promo-poster.webp" width="1920" height="1080" alt="clickclickbook 42-second promo video" >}}
 
 How do you make your photo books, and which print shop do you use?

@@ -1,0 +1,10 @@
+{{- $src := .Get "src" -}}
+{{- $poster := .Get "poster" -}}
+{{- with .Page.Resources.GetMatch $src -}}{{- $src = .RelPermalink -}}{{- end -}}
+{{- with $poster -}}{{- with $.Page.Resources.GetMatch . -}}{{- $poster = .RelPermalink -}}{{- end -}}{{- end -}}
+<video controls playsinline preload="metadata"{{ with $poster }} poster="{{ . }}"{{ end }}{{ with .Get "width" }} width="{{ . }}"{{ end }}{{ with .Get "height" }} height="{{ . }}"{{ end }} style="max-width:100%;height:auto">
+  <source src="{{ $src }}" type="video/mp4">
+  {{- with $poster }}
+  <img src="{{ . }}" alt="{{ $.Get "alt" }}">
+  {{- end }}
+</video>
