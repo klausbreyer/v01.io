@@ -9,7 +9,9 @@ image: preview.png
 
 ![imaedge Homepage Vorschau](preview.png)
 
-Weil wir inzwischen in Zeiten leben, in denen man schneller eine Lösung gebaut hat, als man sich lange über das Problem aufregt, habe ich [imaedge](https://www.imaedge.org/) gebaut.
+**Update (Dezember 2026):** Die gehostete Version unter imaedge.org ist inzwischen offline. Die Galerie-Idee lebt in [Texttile]({{< relref "/posts/2026/08/texttile/" >}}) weiter, und der Quellcode bleibt auf [GitHub](https://github.com/klausbreyer/imaedge) zum Selbsthosten verfügbar.
+
+Weil wir inzwischen in Zeiten leben, in denen man schneller eine Lösung gebaut hat, als man sich lange über das Problem aufregt, habe ich imaedge gebaut.
 
 Das Problem war einfach, und wir hatten es bisher in jedem Urlaub: Meine Frau und ich wollen unsere Fotos gemeinsam sammeln, aber keine der üblichen Lösungen passt so richtig.
 
@@ -17,7 +19,7 @@ Apple funktioniert für uns nicht, weil geteilte Fotoalben die Bilder komprimier
 
 ## Ein geheimer Link für alle Fotos
 
-Mit [imaedge](https://www.imaedge.org/) kann jeder einen geheimen Link erstellen und mit anderen teilen.
+Mit imaedge kann jeder einen geheimen Link erstellen und mit anderen teilen.
 
 Alle mit dem Link können Fotos in eine gemeinsame Sammlung hochladen, und die Originaldateien bleiben erhalten.
 
@@ -43,4 +45,4 @@ imaedge ist Open Source, falls ihr es für euch selbst aufsetzen wollt.
 
 Der Code liegt auf GitHub: [github.com/klausbreyer/imaedge](https://github.com/klausbreyer/imaedge)
 
-Falls ihr also mal gemeinsam Originalfotos sammeln wollt, ohne Account, ohne Komprimierung, ohne dauerndes Synchronisieren und ohne großes Theater: Dafür ist [imaedge](https://www.imaedge.org/) gebaut.
+Falls ihr also mal gemeinsam Originalfotos sammeln wollt, ohne Account, ohne Komprimierung, ohne dauerndes Synchronisieren und ohne großes Theater: Dafür ist imaedge gebaut.

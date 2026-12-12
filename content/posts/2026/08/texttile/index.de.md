@@ -24,7 +24,7 @@ Meine Frau und ich bloggen über jede Reise, seit unserer Hochzeitsreise vor 10 
 
 Der Text war nie der schwere Teil. Die Fotos und Videos waren es: Jeden Tag schickte eine:r von uns sie vom Handy an die andere Person, die sie hochladen und in der richtigen Reihenfolge in den Eintrag sortieren musste.
 
-Für diesen Teil habe ich zuerst [imaedge](https://imaedge.org) gebaut, und wir haben es auf der nächsten Reise ausprobiert, dieses Jahr in [Mexiko]({{< relref "mexico" >}}). Der Upload hat gehalten. Tiles kommen in der Reihenfolge an, die die Kamera vorgibt, und wer eins verschiebt, ändert die Reihenfolge in der Galerie.
+Für diesen Teil habe ich zuerst [imaedge]({{< relref "/posts/2026/05/imaedge/" >}}) gebaut, und wir haben es auf der nächsten Reise ausprobiert, dieses Jahr in [Mexiko]({{< relref "mexico" >}}). Der Upload hat gehalten. Tiles kommen in der Reihenfolge an, die die Kamera vorgibt, und wer eins verschiebt, ändert die Reihenfolge in der Galerie.
 
 Was noch fehlte: das Ganze mit dem Text zusammenzubringen. Der Familienblog lief auf WordPress, aber WordPress hat das nie hinbekommen. Nicht das mobile Schreiben, nicht die Videos, nicht die Galerie, und ganz sicher nicht das "Zusammen". Du bist auf eine:n Autor:in pro Eintrag begrenzt (dafür bekommst du einen Haufen Plugins, die niemand pflegt, und ständige Bot-Attacken auf dein wp-admin).
 
