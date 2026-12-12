@@ -25,7 +25,7 @@ My wife and I have blogged about every trip since our honeymoon 10 years ago. Fo
 
 The text was never the hard part. The photos and videos were: every day one of us sent them from the phone to the other, who had to upload them and sort them into the entry in the right order.
 
-I built [imaedge](https://imaedge.org) for that part first, and we tried it on the next trip, in [Mexico]({{< relref "mexico" >}}) this year. Uploading held up. Tiles arrive in the order the camera gives them, and dragging one changes the order in the gallery.
+I built [imaedge]({{< relref "/posts/2026/05/imaedge/" >}}) for that part first, and we tried it on the next trip, in [Mexico]({{< relref "mexico" >}}) this year. Uploading held up. Tiles arrive in the order the camera gives them, and dragging one changes the order in the gallery.
 
 What was still missing was bringing it together with the text. The family blog ran on WordPress, but WordPress never got this. Not the mobile editing experience, not the video support, not the gallery, and definitely not the "together" part. You are limited to one author per entry (but you get a bunch of plugins nobody maintains and constant bot attacks on your wp-admin).
 
