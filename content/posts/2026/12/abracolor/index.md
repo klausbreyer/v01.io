@@ -4,21 +4,25 @@ date: 2026-12-10
 categories: ["Shipped"]
 image: preview.jpg
 linkedin: |
-  I gave my kids direct access to AI so I can stop searching Google Images for coloring pages.
+  It started when I gave my youngest my old multifunction printer. Then he wanted coloring pages (again).
 
-  Google's results were always bad: watermarks, Pinterest walls, muddy shading, and never the shark in sunglasses playing guitar they asked for.
+  If you have never searched for coloring pages for kids, it takes forever. They stand next to my desk for minutes scrolling through Google Images and finding nothing.
 
-  So I built Abracolor. Kids tap one of 100 built-in ideas or dictate their own wish, AI draws a clean black-and-white page (with guardrails), and one tap prints it over AirPrint.
+  So I built Abracolor, a small app where kids prompt and print their own coloring pages over AirPrint. My older kid is already getting impressive results, and kids learn the art and the limits of prompting along the way.
 
-  SwiftUI for iPhone and iPad, Go on Bunny Magic Containers, OpenRouter -> OpenAI. No account, no ads, 3 free pictures a day.
+  A system prompt on my side guards every request and makes sure every output is an actual coloring page. Under the hood: SwiftUI for iPhone and iPad, Go on Bunny Magic Containers, OpenRouter -> OpenAI.
+
+  The free version gives you 3 pictures a day; with a subscription parents set the daily limit up to 100. Message me if you want a free yearly subscription :)
 
   App: https://www.abracolor.app/en/
   Post: https://www.v01.io/posts/2026/12/abracolor/
 ---
 
-Whenever my kids wanted to color something specific, I ended up on Google Images scrolling through garbage: low-res JPEGs, watermarks, Pinterest walls, and grey shading that turns into mud on a home printer. And when one of them asked for a shark in sunglasses playing guitar, nothing came up at all.
+It started when I gave my youngest my old multifunction printer. Then he wanted coloring pages (again).
 
-So I built [Abracolor](https://www.abracolor.app/en/). Instead of searching Google, I gave my kids direct access to AI (with guardrails) so they can prompt and print their own coloring pages.
+If you have never searched for coloring pages for kids, it takes forever. They stand next to my desk for minutes scrolling through Google Images, only to find low-res JPEGs, watermarks, Pinterest walls, or nothing at all.
+
+So I built [Abracolor](https://www.abracolor.app/en/), a small app where kids prompt and print their own coloring pages. My older kid is already getting impressive results out of it. Along the way, kids also learn the art and the limits of prompting.
 
 ![Three real coloring pages created by Abracolor: a dinosaur on a bicycle, a shark in sunglasses playing guitar, and a dragon baking a cake](pages.jpg)
 
@@ -34,8 +38,8 @@ So I built [Abracolor](https://www.abracolor.app/en/). Instead of searching Goog
 
 Giving young kids a prompt box needs two boundaries:
 
-- **Content filter.** Before drawing, `GPT-4.1 Mini` treats the child's text strictly as a subject suggestion, strips private names or contact details, and rejects anything scary, violent, hateful, dangerous, or inappropriate. Blocked wishes get a gentle reply (*"Try a friendly idea. How about an animal?"*) and do not count toward the daily limit.
-- **Daily limit.** Free starts with 3 pictures a day. Behind a math check, an optional subscription (€2.99/month or €10/year) lets parents set 1 to 100 pictures a day for the device. There is no unlimited tier. Only finished pictures count; failed runs and reprints never do.
+- **System prompt and content filter.** Before drawing, `GPT-4.1 Mini` treats the child's text strictly as a subject suggestion, strips private names or contact details, and rejects anything scary, violent, hateful, dangerous, or inappropriate. A system prompt on my side also makes sure the output is always a clean coloring page. Blocked wishes get a gentle reply (*"Try a friendly idea. How about an animal?"*) and do not count toward the daily limit.
+- **Daily limit.** The free version gives you 3 pictures a day. Behind a math check, a subscription (€2.99/month or €10/year) lets parents set how many pictures their kids can create per day, up to 100. There is no unlimited tier. Only finished pictures count; failed runs and reprints never do.
 
 ## Stack and data
 
@@ -45,4 +49,4 @@ A small Go backend on Bunny Magic Containers forwards the wish, a random install
 
 ## Try it
 
-Abracolor is free on the [App Store](https://apps.apple.com/de/app/id6840386168), with details on [www.abracolor.app](https://www.abracolor.app/en/).
+Abracolor is free on the [App Store](https://apps.apple.com/de/app/id6840386168), with details on [www.abracolor.app](https://www.abracolor.app/en/). If you want to try it with your kids, message me and I will send you a free yearly subscription :)
