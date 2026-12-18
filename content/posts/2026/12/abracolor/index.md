@@ -4,7 +4,7 @@ date: 2026-12-10
 categories: ["Shipped"]
 image: preview.jpg
 linkedin: |
-  It started when I gave my youngest my old multifunction printer. Then he wanted to print coloring pages on it (again).
+  It started when I gave my youngest my old multifunction printer. Then he wanted to print coloring pages on it.
 
   Searching for coloring pages for kids, if you have never been through that, takes forever. They stand next to my desk for minutes scrolling through Google Images and finding nothing.
 
@@ -18,7 +18,7 @@ linkedin: |
   Post: https://www.v01.io/posts/2026/12/abracolor/
 ---
 
-It started when I gave my youngest my old multifunction printer. Then he wanted to print coloring pages on it (again).
+It started when I gave my youngest my old multifunction printer. Then he wanted to print coloring pages on it.
 
 Searching for coloring pages for kids, if you have never been through that, takes forever. They stand next to my desk for minutes scrolling through Google Images, only to find low-res JPEGs, watermarks, Pinterest walls, or nothing at all.
 
