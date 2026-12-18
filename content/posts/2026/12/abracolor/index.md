@@ -1,18 +1,20 @@
 ---
 title: "Abracolor, an iOS app that lets kids prompt their own coloring pages"
-date: 2026-12-10
+date: 2026-12-18
 categories: ["Shipped"]
 image: preview.jpg
 linkedin: |
-  It started when I gave my youngest my old multifunction printer. Then he wanted to print coloring pages on it.
+  A last one for this year, and also a Christmas present for you and your kids 🎄
 
-  Searching for coloring pages for kids, if you have never been through that, takes forever. They stand next to my desk for minutes scrolling through Google Images and finding nothing.
+  It started when I gave my youngest my old multifunction printer. Then he wanted to print coloring pages.
+
+  If you've never been through it, searching for coloring pages for kids takes forever. They stand next to my desk for minutes, scrolling through Google Images and finding nothing.
 
   So I built Abracolor, a small app where kids prompt and print their own coloring pages over AirPrint. My older kid is already getting really impressive results, and kids learn the art and the limits of prompting along the way.
 
-  A system prompt on my side guards every request and makes sure every output is an actual coloring page. Under the hood: SwiftUI for iPhone and iPad, Go on Bunny Magic Containers, OpenRouter -> OpenAI.
+  The free version allows 3 pictures a day; with a subscription, parents set the daily limit up to 100. Message me today until 17:00 if you want a free yearly subscription. Maybe it helps a few of you get through the Christmas holidays. 🎄
 
-  The free version gives you 3 pictures a day; with a subscription parents set the daily limit up to 100. Message me if you want a free yearly subscription. Maybe it helps a few of you get through the Christmas holidays. 🎄
+  After that, I am off ;) Enjoy the LinkedIn-free time, y'all.
 
   App: https://www.abracolor.app/en/
   Post: https://www.v01.io/posts/2026/12/abracolor/
