@@ -22,3 +22,8 @@ root instead of under `/de/`.
 
 Keep `https://www.v01.io/` as the base URL. Hugo aliases work directly on Bunny
 without a Cloudflare Worker.
+
+For a page that moved to another site, set `layout: redirect` and set
+`redirect` to the full HTTPS destination in each language's front matter.
+The Abracolor support pages use this layout. Hugo generates an immediate
+HTML redirect with a fallback link.
