@@ -63,7 +63,8 @@ start: hugo-install tailwind-install
 	$(TAILWIND) -i ./assets/css/tailwind.css \
 		-o ./static/css/tailwind.css --watch
 
-# Build Tailwind CSS and start Hugo server on a custom port (for worktrees and previews)
+# Build Tailwind CSS and start Hugo server on a custom port (for worktrees and previews).
+# Always use make serve instead of raw hugo server so gitignored static/css/tailwind.css is built first.
 serve: hugo-install tailwind-build
 	$(HUGO) server -D --port $(PORT) --bind $(BIND) $(if $(BASE_URL),--baseURL $(BASE_URL) --appendPort=false,)
 
