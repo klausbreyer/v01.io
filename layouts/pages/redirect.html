@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="{{ .Language.Lang }}">
+<head>
+  <meta charset="utf-8">
+  <title>{{ .Title }}</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="{{ .Params.redirect }}">
+  <meta http-equiv="refresh" content="0; url={{ .Params.redirect }}">
+</head>
+<body>
+  <a href="{{ .Params.redirect }}">{{ .Title }}</a>
+</body>
+</html>
