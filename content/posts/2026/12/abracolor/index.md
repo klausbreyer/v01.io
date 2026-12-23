@@ -40,14 +40,14 @@ So I built [Abracolor](https://www.abracolor.app/en/), a small app where kids pr
 
 Giving young kids a prompt box needs two boundaries:
 
-- **System prompt and content filter.** Before drawing, `GPT-4.1 Mini` treats the child's text strictly as a subject suggestion, strips private names or contact details, and rejects anything scary, violent, hateful, dangerous, or inappropriate. A system prompt on my side also makes sure the output is always a clean coloring page. Blocked wishes get a gentle reply (*"Try a friendly idea. How about an animal?"*) and do not count toward the daily limit.
+- **System prompt and content filter.** Before drawing, `GPT-5.4 Mini` treats the child's text strictly as a subject suggestion, strips private names or contact details, and rejects anything scary, violent, hateful, dangerous, or inappropriate. A system prompt on my side also makes sure the output is always a clean coloring page. Blocked wishes get a gentle reply (*"Try a friendly idea. How about an animal?"*) and do not count toward the daily limit.
 - **Daily limit.** The free version gives you 3 pictures a day. Behind a math check, a subscription (€2.99/month or €10/year) lets parents set how many pictures their kids can create per day, up to 100. There is no unlimited tier. Only finished pictures count; failed runs and reprints never do.
 
 ## Stack and data
 
 The app is native SwiftUI for iPhone and iPad (German and English). Your device handles dictation; Abracolor only receives text.
 
-A small Go backend on Bunny Magic Containers forwards the wish, a random installation ID, and time zone through OpenRouter -> OpenAI (`GPT-4.1 Mini` plus an image model). Finished PNGs stay in server memory for at most ten minutes; saved pictures stay on your device.
+A small Go backend on Bunny Magic Containers forwards the wish, a random installation ID, and time zone through OpenRouter -> OpenAI (`GPT-5.4 Mini` plus an image model). Finished PNGs stay in server memory for at most ten minutes; saved pictures stay on your device.
 
 ## Try it
 
