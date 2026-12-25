@@ -36,7 +36,7 @@
     />
   </a>
   {{- with .Text }}
-  <figcaption>{{ . }} <a class="figure-zoom" href="{{ $linkSrc }}" target="_blank" rel="noopener">{{ i18n "enlarge" }}</a></figcaption>
+  <figcaption><span>{{ . }}</span> <a class="figure-zoom" href="{{ $linkSrc }}" target="_blank" rel="noopener">{{ i18n "enlarge" }}</a></figcaption>
   {{- end }}
 </figure>
 {{- else -}}

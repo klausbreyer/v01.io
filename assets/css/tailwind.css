@@ -69,8 +69,8 @@
 }
 
 @utility hero-title {
-  font-size: clamp(2rem, 1.2rem + 3.3vw, 4rem);
-  line-height: 1;
+  font-size: clamp(2.125rem, 1.32rem + 3.3vw, 4rem);
+  line-height: 1.02;
   @media (width >= 64rem) {
     text-wrap: balance;
   }
@@ -89,7 +89,7 @@
 @utility ui-link {
   color: var(--color-primary);
   text-decoration: underline;
-  text-decoration-color: color-mix(in oklab, var(--color-primary) 40%, transparent);
+  text-decoration-color: color-mix(in oklab, var(--color-primary) 75%, transparent);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
   transition: color 150ms ease;
@@ -120,6 +120,23 @@
     }
     grid-template-columns: 5.75rem minmax(0, 1fr);
     gap: 1.25rem;
+  }
+}
+
+/* Book years: captions bring their own bottom space, so the group gap only adds the rest. */
+@utility book-year {
+  row-gap: 0.625rem;
+  & + & {
+    margin-top: 1rem;
+  }
+  @media (width >= 64rem) {
+    & + & {
+      margin-top: 1.75rem;
+    }
+    /* Cap height of the year meets the top edge of the covers. */
+    & > h2.year-label {
+      margin-top: -0.3125rem;
+    }
   }
 }
 
@@ -195,16 +212,25 @@
   color: #b8b8b8;
 }
 
-/* Phones scale wide diagrams down, so the caption offers the full-size image. */
+/* Wide diagrams scale down to the column, so every caption offers the full-size image. */
 .prose .figure-zoom {
-  margin-inline-start: 0.375rem;
+  display: block;
+  width: fit-content;
+  margin-top: 0.25rem;
   font-weight: 600;
   white-space: nowrap;
 }
 
 @media (width >= 40rem) {
+  .prose > figure.prose-figure > figcaption {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
   .prose .figure-zoom {
-    display: none;
+    margin-top: 0;
   }
 }
 
@@ -362,8 +388,7 @@
   }
 
   .page-cv .prose table:first-of-type td:nth-child(1) {
-    width: 7rem;
-    font-size: 1.0625rem;
+    width: 8rem;
     padding-inline-end: 1rem;
   }
 
@@ -397,7 +422,7 @@
 
 @media (width >= 40rem) {
   .page-cv .prose table:first-of-type td:nth-child(3) {
-    font-size: 1.1875rem;
+    font-size: 1.125rem;
   }
 }
 
@@ -420,7 +445,13 @@
 .cv-skills {
   margin-block: 1rem 1.5rem;
   font-family: var(--font-display);
-  font-size: 1.1875rem;
+  font-size: 1.0625rem;
+}
+
+@media (width >= 40rem) {
+  .cv-skills {
+    font-size: 1.125rem;
+  }
 }
 
 .cv-skills-row {
@@ -432,7 +463,7 @@
 
 @media (width >= 40rem) {
   .cv-skills-row {
-    grid-template-columns: 7rem minmax(0, 1fr);
+    grid-template-columns: 8rem minmax(0, 1fr);
     align-items: baseline;
   }
 }
@@ -474,7 +505,7 @@
 @media (width >= 40rem) {
   .page-cv .prose > ul > li:has(> .cv-years) {
     display: grid;
-    grid-template-columns: 7rem minmax(0, 1fr);
+    grid-template-columns: 8rem minmax(0, 1fr);
     align-items: baseline;
   }
 
@@ -534,19 +565,14 @@
   margin-top: 0;
 }
 
-/* Language, then title: the same columns as date and title in the blog. */
 .reel-row {
-  display: grid;
-  grid-template-columns: 1.625rem minmax(0, 1fr);
-  align-items: baseline;
-  column-gap: 0.625rem;
   padding-block: 0.5625rem;
   line-height: 1.3;
 }
 
 @media (width >= 64rem) {
   .reel-list {
-    grid-template-columns: 3.75rem minmax(0, 1fr);
+    grid-template-columns: 5.75rem minmax(0, 1fr);
     column-gap: 1.25rem;
   }
 
@@ -570,6 +596,7 @@
 }
 
 .reel-title {
+  display: block;
   color: var(--color-title);
   font-size: 1.1875rem;
   font-weight: 600;
@@ -583,13 +610,17 @@
   color: var(--color-primary);
 }
 
-/* Event or show, below the title so every title starts on the same edge. */
-.reel-event {
-  grid-column: 2;
+/* Event and language share one line below the title, so every title starts on the same edge. */
+.reel-event,
+.reel-lang {
   font-size: 1.0625rem;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.45;
   color: var(--color-muted);
+}
+
+.reel-event::after {
+  content: ",";
 }
 
 @media (width >= 64rem) {
@@ -597,15 +628,6 @@
     font-size: 1.25rem;
     line-height: 1.3;
   }
-}
-
-.reel-lang {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 600;
-  grid-column: 1;
-  grid-row: 1;
-  color: var(--color-muted);
 }
 
 /* Speaking hero photo: tight bottom rhythm and desaturated stage tone matching the portrait. */
