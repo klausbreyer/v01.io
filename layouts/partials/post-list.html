@@ -15,13 +15,13 @@
     <h2 class="year-label">{{ .Key }}</h2>
     <ul class="font-display">
       {{/* Walk the original list: GroupByDate reorders posts that share a date. */}}
-      {{ range $pages }}{{ if eq (.Date.Format "2006") $year }}{{ partial "post-row.html" (dict "Page" . "Format" "Jan 2") }}{{ end }}{{ end }}
+      {{ range $pages }}{{ if eq (.Date.Format "2006") $year }}{{ partial "post-row.html" (dict "Page" . "Format" (i18n "dateShort")) }}{{ end }}{{ end }}
     </ul>
   </div>
   {{ end }}
   {{ else }}
-  {{ $format := "Jan 2" }}
-  {{ range .Pages }}{{ if ne (.Date.Format "2006") (now.Format "2006") }}{{ $format = "Jan 2, 2006" }}{{ end }}{{ end }}
+  {{ $format := i18n "dateShort" }}
+  {{ range .Pages }}{{ if ne (.Date.Format "2006") (now.Format "2006") }}{{ $format = i18n "dateLong" }}{{ end }}{{ end }}
   <ul class="font-display">
     {{ range $i, $p := .Pages }}
     {{ partial "post-row.html" (dict "Page" $p "Format" $format "Class" (cond (and (gt $mobileLimit 0) (ge $i $mobileLimit)) "hidden md:block" "")) }}
@@ -29,6 +29,6 @@
   </ul>
   {{ end }}
   {{ with .More }}
-  <a href="{{ . }}" class="ui-link mt-5 inline-block font-display text-[1.125rem] font-semibold">{{ $.MoreLabel | default "All posts" }}</a>
+  <a href="{{ . }}" class="ui-link mt-5 inline-block font-display text-[1.125rem] font-semibold">{{ $.MoreLabel | default (i18n "allPosts") }}</a>
   {{ end }}
 </section>

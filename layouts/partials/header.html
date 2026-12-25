@@ -4,7 +4,8 @@
   Phones: bold uppercase name above full-height bold navigation items so touch targets stay generous.
   The active section turns white with a 2px red underline.
 */}}
-{{ $current := .RelPermalink }}
+{{/* German pages live under /de/ but belong to the same sections. */}}
+{{ $current := strings.TrimPrefix "/de" .RelPermalink }}
 <header class="font-display font-bold uppercase">
   <div class="container-site flex flex-col sm:flex-row sm:items-stretch sm:justify-between sm:gap-x-6 print:px-0 print:py-0">
     <a

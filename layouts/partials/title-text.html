@@ -1,6 +1,6 @@
 {{- /*
   Title with typographic glue, used by post rows and article headings. Param: the title string.
   Keeps together: " - " with the word before it, ".com" endings, version names like "GPT 6", short hyphenated words,
-  and the last two short words, so no title ends on a line with a single word.
+  and on desktop the last two short words, so no title ends on a line with a single word.
 */ -}}
-{{- . | htmlEscape | replaceRE `\s+-\s+` "&nbsp;- " | replaceRE `\s+(\.\S+)` "&nbsp;$1" | replaceRE `\b([A-Z]{2,5})\s+(\d+\b)` "$1&nbsp;$2" | replaceRE `\s(\S{1,9})\s+(\S{1,9})$` " $1&nbsp;$2" | replaceRE `(^|\s|;)([^\s&;-]{1,8}-[^\s&;-]{1,9})([\s:,.]|$)` `$1<span class="whitespace-nowrap">$2</span>$3` | safeHTML -}}
+{{- . | htmlEscape | replaceRE `\s+-\s+` "&nbsp;- " | replaceRE `\s+(\.\S+)` "&nbsp;$1" | replaceRE `\b([A-Z]{2,5})\s+(\d+\b)` "$1&nbsp;$2" | replaceRE `\s(\S{1,9})\s+(\S{1,9})$` ` <span class="lg:whitespace-nowrap">$1 $2</span>` | replaceRE `(^|\s|;)([^\s&;-]{1,8}-[^\s&;-]{1,9})([\s:,.]|$)` `$1<span class="whitespace-nowrap">$2</span>$3` | safeHTML -}}

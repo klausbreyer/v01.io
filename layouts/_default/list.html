@@ -5,7 +5,7 @@
   {{ else }}
   {{ partial "page-title.html" . }}
   {{ if trim (plainify .Content) " \n" }}
-  <div class="{{ partial "prose.html" }} measure mt-8">{{ .Content }}</div>
+  <div class="{{ partial "prose.html" }} *:max-w-[42.5rem] mt-8">{{ .Content }}</div>
   {{ end }}
   <div class="mt-12 lg:w-2/3">{{ partial "post-list.html" (dict "Pages" .Pages) }}</div>
   {{ end }}

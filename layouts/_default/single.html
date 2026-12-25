@@ -22,12 +22,12 @@
   {{ end }}
 
   <div class="{{ if $isPost }}mt-2.5 sm:mt-4{{ else if $hasToc }}mt-4 lg:mt-10{{ else }}mt-6 lg:mt-10{{ end }} grid items-start gap-x-10 gap-y-6 lg:grid-cols-12 lg:gap-x-12">
-    <div class="min-w-0 lg:col-span-8">
+    <div class="reading-track min-w-0 lg:col-span-8">
       {{/* Metadata row for blog posts: stays aligned to the 8-column reading track on the same top line as the desktop TOC. */}}
       {{ if $isPost }}
       <ul class="flex flex-wrap items-baseline gap-x-4 gap-y-1 font-display text-[1.125rem] text-muted print:hidden">
         <li>
-          <time class="font-medium tabular-nums" datetime='{{ .Date.Format "2006-01-02" }}'>{{ .Date.Format "Jan 2, 2006" }}</time>
+          <time class="font-medium tabular-nums" datetime='{{ .Date.Format "2006-01-02" }}'>{{ .Date | time.Format (i18n "dateLong") }}</time>
         </li>
         {{ range (.GetTerms "categories") }}
         <li>
@@ -36,7 +36,7 @@
         {{ end }}
         {{ with .Params.Social }}
         <li>
-          <a href="{{ . }}" target="_blank" rel="noopener" class="ui-link font-semibold">Discuss on LinkedIn</a>
+          <a href="{{ . }}" target="_blank" rel="noopener" class="ui-link font-semibold">{{ i18n "discuss" }}</a>
         </li>
         {{ end }}
         {{ range (.GetTerms "tags") }}
@@ -55,7 +55,7 @@
       {{ if $hasToc }}
       <details class="article-toc group {{ if $isPost }}mt-4{{ end }} border-y border-line lg:hidden print:hidden">
         <summary class="flex w-full cursor-pointer list-none items-center justify-between py-2.5 font-display text-[1rem] font-semibold text-[#e0e0e0] transition-colors hover:text-strong [&::-webkit-details-marker]:hidden">
-          <span>On this page</span>
+          <span>{{ i18n "onThisPage" }}</span>
           <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4 shrink-0 text-primary transition-transform group-open:rotate-180"><path d="M3.5 6L8 10.5L12.5 6" stroke-linecap="square" /></svg>
         </summary>
         <div class="pb-3">
@@ -73,8 +73,8 @@
         */}}
         {{ $cvIntro := `<p>CPTO for B2B SaaS companies moving from a legacy product or first idea to product-market fit. Two startup exits, corporate startups for Voith and edding, now CPTO &amp; shareholder at <a href="https://myo.de">myo</a>. Based in Berlin, remote by default.</p><p>Reach out via <a href="mailto:kb@v01.io?subject=CV">Email</a> or <a href="https://www.linkedin.com/in/klaus-breyer/">LinkedIn</a>.</p>` }}
         {{ $skillsBlock := `<h2 id="skills">Skills</h2><div class="not-prose cv-skills"><div class="cv-skills-row"><span class="cv-skills-label">Product &amp; Org</span><span class="cv-skills-value">Product strategy, product operating model, Shape Up, org transformation</span></div><div class="cv-skills-row"><span class="cv-skills-label">Leadership</span><span class="cv-skills-value">Team building and hiring, remote leadership, IT strategy, exits</span></div><div class="cv-skills-row"><span class="cv-skills-label">Technology</span><span class="cv-skills-value">Elixir, TypeScript, Go, ML products, AI-assisted development</span></div></div>` }}
-        {{/* "Company - role: text" in the Markdown renders as a headline line with the text below. */}}
-        {{ .Content | replaceRE `(?m)^(<p>.*?):</strong>[\s\x{00A0}]*` `$1</strong><br>` | replaceRE `(?s)^.*?(<h2 id="timeline")` (printf `%s$1` $cvIntro) | replaceRE `(<h2 id="founder--shareholder")` (printf `%s$1` $skillsBlock) | safeHTML }}
+        {{/* "Company - role: text (years)" in the Markdown renders as years in the timeline gutter, then company, role and text. */}}
+        {{ .Content | replaceRE `(?m)^<p>(.*?)[\s\x{00A0}]+-[\s\x{00A0}]+<strong>(.*?):</strong>[\s\x{00A0}]*(.*?)\s*\((\d{4}(?:\s?-\s?(?:\d{4}|Now))?)\)(\.?)</p>` `<p class="cv-years">$4</p><p class="cv-company">$1</p><p class="cv-role">$2</p><p>$3$5</p>` | replaceRE `(?s)^.*?(<h2 id="timeline")` (printf `%s$1` $cvIntro) | replaceRE `(<h2 id="founder--shareholder")` (printf `%s$1` $skillsBlock) | safeHTML }}
         {{ else }}
         {{/* Ensure inline demo videos expose native click-to-play controls instead of silent autoplay without controls. */}}
         {{ .Content | replaceRE `<video([^>]*)\bautoplay\b` `<video${1}controls` | safeHTML }}
@@ -97,14 +97,14 @@
       {{ end }}
 
       <p class="mt-12 font-display text-[1.125rem] font-medium text-muted print:hidden">
-        Found a typo?
-        <a target="_blank" rel="noopener" class="ui-link ml-1 font-semibold" href="{{.Site.Params.Repo}}{{.File.Dir}}{{.File.BaseFileName}}.{{.File.Ext}}">Suggest an edit on GitHub</a>
+        {{ i18n "typo" }}
+        <a target="_blank" rel="noopener" class="ui-link ml-1 font-semibold" href="{{.Site.Params.Repo}}{{.File.Dir}}{{.File.BaseFileName}}.{{.File.Ext}}">{{ i18n "suggestEdit" }}</a>
       </p>
     </div>
 
     {{ if $hasToc }}
-    <aside aria-label="On this page" class="article-toc hidden lg:sticky lg:top-8 lg:col-span-4 lg:block print:hidden">
-      <p class="section-title mb-3">On this page</p>
+    <aside aria-label="{{ i18n "onThisPage" }}" class="article-toc hidden lg:sticky lg:top-8 lg:col-span-4 lg:block print:hidden">
+      <p class="section-title mb-3">{{ i18n "onThisPage" }}</p>
       {{ $tocHtml }}
     </aside>
     <script>

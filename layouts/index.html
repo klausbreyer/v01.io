@@ -24,7 +24,7 @@
           />
         </div>
       </div>
-      <div class='{{partial "prose.html"}} home-bio mt-4 text-[1.0625rem] leading-[1.53] sm:mt-7 sm:text-base sm:leading-[1.62] [&>p]:my-3.5 sm:[&>p]:my-4 [&>p]:text-pretty [&>p:last-child]:mb-0 {{ if .File }}{{.File.Dir }} {{.File.BaseFileName}}{{ end }}'>
+      <div class='{{partial "prose.html"}} home-bio *:max-w-[42.5rem] mt-4 text-[1.0625rem] leading-[1.53] sm:mt-7 sm:text-base sm:leading-[1.62] [&>p]:my-3.5 sm:[&>p]:my-4 [&>p]:text-pretty [&>p:last-child]:mb-0 {{ if .File }}{{.File.Dir }} {{.File.BaseFileName}}{{ end }}'>
         {{/*
           Home shows the CV snippet's intro only: the skills list stays on the CV page,
           and the closing tagline lives in the footer.
@@ -48,7 +48,7 @@
   <div class="mt-8 lg:mt-16">
     <div class="grid items-start gap-x-10 gap-y-10 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-12">
       <div class="lg:col-span-8">
-        {{ partial "post-list.html" (dict "Title" "Latest posts" "Pages" (first 10 $posts) "MobileLimit" 5 "More" "/posts/") }}
+        {{ partial "post-list.html" (dict "Title" (i18n "latestPosts") "Pages" (first 10 $posts) "MobileLimit" 5 "More" "/posts/") }}
       </div>
       <div class="lg:col-span-4">{{ partial "category-list.html" . }}</div>
     </div>

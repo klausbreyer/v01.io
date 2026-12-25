@@ -12,7 +12,7 @@
   --color-strong: #ffffff;
   --color-title: #f0f0f0;
   --color-text: #d8d8d8;
-  --color-muted: #a3a3a3;
+  --color-muted: #b0b0b0;
 
   /* Signature brand red: loud on purpose for header, links, CTAs, active markers, and hover accents. */
   --color-primary: #f43f5e;
@@ -57,7 +57,11 @@
   line-height: 1.04;
   letter-spacing: -0.015em;
   color: var(--color-strong);
-  text-wrap: pretty;
+  text-wrap: balance;
+  /* Desktop titles use the full container width before they wrap. */
+  @media (width >= 64rem) {
+    text-wrap: pretty;
+  }
 }
 
 @utility page-title-post {
@@ -67,7 +71,9 @@
 @utility hero-title {
   font-size: clamp(2rem, 1.2rem + 3.3vw, 4rem);
   line-height: 1;
-  text-wrap: balance;
+  @media (width >= 64rem) {
+    text-wrap: balance;
+  }
 }
 
 @utility section-title {
@@ -125,27 +131,20 @@
   @media (width >= 64rem) {
     position: sticky;
     top: 2rem;
-    margin-top: 0.5rem;
-    font-size: 1.25rem;
+    margin-top: 0.5625rem;
+    font-size: 1.1875rem;
+    line-height: 1.3;
   }
 }
 
-/* Reading measure matches the 8-of-12 column track and keeps lines near 70 characters. */
-@utility measure {
-  max-width: 41.333rem;
+/* Single pages: text, figures, tables and the metadata row share this one width (about 72 characters). */
+@utility reading-track {
+  max-width: 42.5rem;
 }
 
 /* Media stays locked cleanly inside the 8-column reading track so figures never invade the sidebar rail. */
 @utility media {
   margin-block: 2rem !important;
-}
-
-/* Align prose measure cleanly to the full 8-column reading track (~66-70ch) so metadata, text, figures, and code share one right edge. */
-.prose > p:not(.media):not(:has(> img)),
-.prose > ul:not(.reel-list),
-.prose > ol,
-.prose > blockquote {
-  max-width: 41.333rem;
 }
 
 /* Standalone markdown figures fill the full 8-column track with consistent spacing and quiet captions. */
@@ -431,15 +430,51 @@
 }
 
 .page-cv .prose > ul > li:has(> p) {
-  margin-block: 1.75rem;
+  margin-block: 2rem;
 }
 
-/* "Company - role" is the entry's own headline line. single.html adds the line break after it. */
-.page-cv .prose > ul > li > p > :is(a, strong):first-child,
-.page-cv .prose > ul > li > p > a:first-child + strong {
+.page-cv .prose > ul > li > p {
+  margin-block: 0;
+}
+
+.page-cv .cv-years {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+@media (width >= 40rem) {
+  .page-cv .prose > ul > li:has(> .cv-years) {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+
+  .page-cv .prose > ul > li > p:not(.cv-years) {
+    grid-column: 2;
+  }
+}
+
+.page-cv .cv-company {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
   font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-strong);
+}
+
+.page-cv .cv-company a {
+  font-weight: 700;
+}
+
+.page-cv .prose > ul > li > .cv-role {
+  margin-bottom: 0.375rem;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-strong);
 }
 
 .cv-skills-value {
@@ -459,7 +494,7 @@
 }
 
 .reel-year-head {
-  margin-top: 2rem;
+  margin-top: 1.5rem;
   margin-bottom: 0.25rem;
   font-size: 1.1875rem;
   font-weight: 700;
@@ -472,12 +507,14 @@
   margin-top: 0;
 }
 
+/* Language, then title: the same columns as date and title in the blog. */
 .reel-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: 1.625rem minmax(0, 1fr);
   align-items: baseline;
-  column-gap: 1rem;
-  padding-block: 0.5rem;
+  column-gap: 0.625rem;
+  padding-block: 0.5625rem;
+  line-height: 1.3;
 }
 
 @media (width >= 64rem) {
@@ -489,23 +526,24 @@
   .reel-year-head {
     grid-column: 1;
     margin-bottom: 0;
-    padding-top: 0.5rem;
-    font-size: 1.25rem;
+    padding-top: 0.5625rem;
+    line-height: 1.3;
   }
 
   .reel-row {
     grid-column: 2;
+    padding-block: 0.5rem;
   }
 
   /* The first entry of a year carries the same group gap as its year. */
   .reel-year-head:not(:first-child) + .reel-row {
-    margin-top: 2rem;
+    margin-top: 1.5rem;
   }
 }
 
 .reel-title {
   color: var(--color-title);
-  font-size: 1.25rem;
+  font-size: 1.1875rem;
   font-weight: 600;
   line-height: 1.3;
   text-wrap: pretty;
@@ -521,8 +559,8 @@
   font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 500;
+  order: -1;
   color: var(--color-muted);
-  text-align: right;
 }
 
 /* Speaking hero photo: tight bottom rhythm and desaturated stage tone matching the portrait. */
@@ -547,7 +585,7 @@
 }
 
 .page-speaking .prose > h2:first-of-type {
-  margin-top: 2rem;
+  margin-top: 3rem;
 }
 
 /* Quiet Table of Contents rail on desktop articles, CV, and Speaking (shares its heading and active marker with Categories). */
