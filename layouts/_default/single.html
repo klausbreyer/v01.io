@@ -115,9 +115,6 @@
           return { a: a, el: document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))) };
         }).filter(function (p) { return p.el; });
         if (!pairs.length) return;
-        if (pairs[0].el.getBoundingClientRect().top < window.innerHeight * 0.75) {
-          pairs[0].a.classList.add('is-active');
-        }
         var observer = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (!entry.isIntersecting) return;

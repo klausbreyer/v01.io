@@ -89,7 +89,7 @@
 @utility ui-link {
   color: var(--color-primary);
   text-decoration: underline;
-  text-decoration-color: color-mix(in oklab, var(--color-primary) 75%, transparent);
+  text-decoration-color: color-mix(in oklab, var(--color-primary) 60%, transparent);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
   transition: color 150ms ease;
@@ -212,26 +212,17 @@
   color: #b8b8b8;
 }
 
-/* Wide diagrams scale down to the column, so every caption offers the full-size image. */
-.prose .figure-zoom {
-  display: block;
-  width: fit-content;
-  margin-top: 0.25rem;
-  font-weight: 600;
-  white-space: nowrap;
+/* Wide diagrams scale down to the column, so every caption offers the full-size image on its first line. */
+.prose > figure.prose-figure > figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
-@media (width >= 40rem) {
-  .prose > figure.prose-figure > figcaption {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1.5rem;
-  }
-
-  .prose .figure-zoom {
-    margin-top: 0;
-  }
+.prose .figure-zoom {
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 /* Raw video embeds follow the same clean 8-column track as images. */
@@ -388,7 +379,7 @@
   }
 
   .page-cv .prose table:first-of-type td:nth-child(1) {
-    width: 8rem;
+    width: 7rem;
     padding-inline-end: 1rem;
   }
 
@@ -463,16 +454,17 @@
 
 @media (width >= 40rem) {
   .cv-skills-row {
-    grid-template-columns: 8rem minmax(0, 1fr);
+    grid-template-columns: 7rem minmax(0, 1fr);
     align-items: baseline;
   }
 }
 
 .cv-skills-label {
-  color: var(--color-muted);
+  color: var(--color-strong);
   font-size: 1rem;
-  font-weight: 600;
-  padding-inline-end: 1rem;
+  font-weight: 700;
+  padding-inline-end: 0.75rem;
+  white-space: nowrap;
 }
 
 /* CV roles read as entries, not as a bullet wall. */
@@ -487,6 +479,10 @@
 
 .page-cv .prose > ul > li:has(> p) {
   margin-block: 2.5rem;
+}
+
+/* One serif size on the whole CV. */
+.page-cv .prose {
   font-size: 1.125rem;
   line-height: 1.6;
 }
@@ -505,7 +501,7 @@
 @media (width >= 40rem) {
   .page-cv .prose > ul > li:has(> .cv-years) {
     display: grid;
-    grid-template-columns: 8rem minmax(0, 1fr);
+    grid-template-columns: 7rem minmax(0, 1fr);
     align-items: baseline;
   }
 
@@ -524,6 +520,7 @@
 
 .page-cv .cv-company a {
   font-weight: 700;
+  text-decoration-thickness: 2px;
 }
 
 .page-cv .prose > ul > li > .cv-role {
@@ -621,6 +618,15 @@
 
 .reel-event::after {
   content: ",";
+}
+
+/* Without an event, the language follows the title, so no line holds only a language code. */
+.reel-row:not(:has(.reel-event)) > .reel-title {
+  display: inline;
+}
+
+.reel-row:not(:has(.reel-event)) > .reel-lang {
+  margin-inline-start: 0.375rem;
 }
 
 @media (width >= 64rem) {
