@@ -14,17 +14,17 @@
         <h1 class="page-title hero-title">
           B2B SaaS product and tech leadership.
         </h1>
-        <div class="mt-[0.1875rem] w-[4.25rem] shrink-0 overflow-hidden sm:w-[5.5rem] lg:hidden">
+        <div class="mt-[0.1875rem] w-[6.5rem] shrink-0 overflow-hidden sm:w-[7.5rem] lg:hidden">
           <img
             src="/images/klaus-breyer.jpg"
             alt="Portrait of Klaus Breyer"
             width="1024"
             height="1024"
-            class="aspect-square w-full origin-[52%_32%] scale-[1.6] object-cover object-center brightness-[0.86] contrast-[1.05] saturate-[0.88]"
+            class="aspect-[4/5] w-full origin-[52%_32%] scale-[1.35] object-cover object-center brightness-[0.86] contrast-[1.05] saturate-[0.88]"
           />
         </div>
       </div>
-      <div class='{{partial "prose.html"}} home-bio *:max-w-[42.5rem] mt-4 text-[1.0625rem] leading-[1.53] sm:mt-7 sm:text-base sm:leading-[1.62] [&>p]:my-3.5 sm:[&>p]:my-4 [&>p]:text-pretty [&>p:last-child]:mb-0 {{ if .File }}{{.File.Dir }} {{.File.BaseFileName}}{{ end }}'>
+      <div class='{{partial "prose.html"}} home-bio *:max-w-[42.5rem] mt-4 text-[1.0625rem] leading-[1.53] sm:mt-7 sm:text-base sm:leading-[1.62] [&>p]:my-3.5 sm:[&>p]:my-4 [&>p]:sm:text-pretty [&>p:last-child]:mb-0 {{ if .File }}{{.File.Dir }} {{.File.BaseFileName}}{{ end }}'>
         {{/*
           Home shows the CV snippet's intro only: the skills list stays on the CV page,
           and the closing tagline lives in the footer.

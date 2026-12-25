@@ -1,10 +1,10 @@
 {{/*
-  List page heading with an aside: the language switch ends with the list column, like on article pages; a count sits at the page edge.
+  List page heading with an aside at the page edge: the language switch or a count.
   Accepts the page context, or a dict with "Page" and "Aside".
 */}}
 {{ $page := . }}{{ $aside := "" }}
 {{ if reflect.IsMap . }}{{ $page = .Page }}{{ $aside = .Aside }}{{ end }}
-<header class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2{{ if not $aside }} lg:max-w-[calc(66.667%-1rem)]{{ end }}">
+<header class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
   <h1 class="page-title">{{ $page.Title }}</h1>
   {{ with $aside }}
   <span class="font-display text-[1.125rem] font-semibold text-muted tabular-nums">{{ . }}</span>

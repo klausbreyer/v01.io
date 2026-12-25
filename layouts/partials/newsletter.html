@@ -1,4 +1,4 @@
-{{/* Mailchimp sign-up: persistent accessible label, 44px touch targets, and signature bold red submit CTA. */}}
+{{/* Mailchimp sign-up: label for screen readers (the heading and placeholder show the purpose), 44px touch targets, and signature bold red submit CTA. */}}
 <div id="mc_embed_signup">
   <form
     action="https://v01.us17.list-manage.com/subscribe/post?u=cfd815a1237e74355cd80711b&amp;id=6be736aa2f&amp;f_id=009b62e0f0"
@@ -8,7 +8,7 @@
     class="validate"
     target="_self"
   >
-    <label for="mce-EMAIL" class="mb-1 block font-display text-[1rem] font-semibold leading-none text-muted">{{ i18n "emailAddress" }}</label>
+    <label for="mce-EMAIL" class="sr-only">{{ i18n "emailAddress" }}</label>
     <div class="flex items-stretch border-b border-[#666666] transition-colors focus-within:border-primary">
       <input
         type="email"

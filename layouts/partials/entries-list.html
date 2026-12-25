@@ -1,13 +1,12 @@
 {{/*
-  Bookshelf cover wall on the same year gutter as the blog timeline.
-  Covers keep their natural ratio, fill the column width and share a baseline per row. Subgrid makes each row as
-  tall as its tallest cover, so the year lines up with the top of the shelf.
+  Bookshelf: one continuous cover wall, newest year first. The year stands above its first book, so no shelf stays half empty.
+  Covers keep their natural ratio and share a baseline. Subgrid rows (year, cover, caption) keep every shelf aligned.
 */}}
-{{ range (.Pages.GroupByDate "2006") }}
-<section class="year-group book-year">
-  <h2 class="year-label">{{ .Key }}</h2>
-  <ul class="grid grid-cols-3 gap-x-3 sm:grid-cols-4 sm:gap-x-5 md:grid-cols-5 lg:grid-cols-6 lg:gap-x-6">
-    {{ range .Pages.ByTitle }}
+<ul class="grid grid-cols-3 gap-x-3 sm:grid-cols-4 sm:gap-x-5 md:grid-cols-5 lg:grid-cols-6 lg:gap-x-6">
+  {{ range .Pages.GroupByDate "2006" }}
+  {{ $year := .Key }}
+  {{ range $i, $book := .Pages.ByTitle }}
+  {{ with $book }}
     {{ $page := . }}
     {{ $image := "" }}
     {{ range first 1 ($page.Resources.ByType "image") }}{{ $image = .RelPermalink }}{{ end }}
@@ -23,8 +22,9 @@
     {{ $isFallback := eq $image "" }}
     {{ $isLandscapeNote := in $image "shaping-enterprise" }}
     {{ if and (eq $authors "") $isLandscapeNote }}{{ $authors = "Michael Backes" }}{{ end }}
-    <li class="row-span-2 grid grid-cols-1 grid-rows-subgrid">
-      <a href="{{ .RelPermalink }}" class="group row-span-2 grid grid-cols-1 grid-rows-subgrid gap-y-0 font-display">
+    <li class="row-span-3 grid grid-cols-1 grid-rows-subgrid">
+      {{ if eq $i 0 }}<h2 class="year-label pb-2">{{ $year }}</h2>{{ end }}
+      <a href="{{ .RelPermalink }}" class="group row-span-2 row-start-2 grid grid-cols-1 grid-rows-subgrid gap-y-0 font-display">
         <div class="self-end">
           {{ if $isFallback }}
           {{/* Typographic fallback jacket: reads as an intentional editorial cover with title only. */}}
@@ -60,7 +60,7 @@
         </div>
       </a>
     </li>
-    {{ end }}
-  </ul>
-</section>
-{{ end }}
+  {{ end }}
+  {{ end }}
+  {{ end }}
+</ul>

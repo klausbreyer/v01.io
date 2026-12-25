@@ -65,7 +65,7 @@
 }
 
 @utility page-title-post {
-  font-size: clamp(2.25rem, 1.9rem + 1.4vw, 3.125rem);
+  font-size: clamp(2rem, 1.62rem + 1.7vw, 3.125rem);
 }
 
 @utility hero-title {
@@ -116,27 +116,10 @@
   }
   @media (width >= 64rem) {
     & + & {
-      margin-top: 2.5rem;
+      margin-top: 3rem;
     }
-    grid-template-columns: 3.75rem minmax(0, 1fr);
+    grid-template-columns: 5.75rem minmax(0, 1fr);
     gap: 1.25rem;
-  }
-}
-
-/* Book years: covers bring their own bottom space, so the group gap adds to it. */
-@utility book-year {
-  row-gap: 0.75rem;
-  & + & {
-    margin-top: 1.25rem;
-  }
-  @media (width >= 64rem) {
-    & + & {
-      margin-top: 2.5rem;
-    }
-    /* Cap height of the year meets the top edge of the covers. */
-    & > h2 {
-      margin-top: -0.3125rem;
-    }
   }
 }
 
@@ -148,12 +131,13 @@
   line-height: 1.625rem;
   color: var(--color-strong);
   font-variant-numeric: tabular-nums;
-  @media (width >= 64rem) {
-    position: sticky;
-    top: 2rem;
-    margin-top: 0.5625rem;
-    font-size: 1.125rem;
-    line-height: 1.35;
+  .year-group > & {
+    @media (width >= 64rem) {
+      position: sticky;
+      top: 2rem;
+      margin-top: 0.625rem;
+      font-size: 1.5rem;
+    }
   }
 }
 
@@ -211,14 +195,16 @@
   color: #b8b8b8;
 }
 
-/* Phones: figures run edge to edge, so diagrams and screenshots gain readable width. */
-@media (width < 40rem) {
-  .prose > figure.prose-figure {
-    margin-inline: -1.25rem;
-  }
+/* Phones scale wide diagrams down, so the caption offers the full-size image. */
+.prose .figure-zoom {
+  margin-inline-start: 0.375rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
 
-  .prose > figure.prose-figure > figcaption {
-    padding-inline: 1.25rem;
+@media (width >= 40rem) {
+  .prose .figure-zoom {
+    display: none;
   }
 }
 
@@ -283,8 +269,11 @@
   overflow-wrap: break-word;
 }
 
-.prose :is(p, li) {
-  text-wrap: pretty;
+/* Avoid single last words, but only where lines are long enough to rebalance quietly. */
+@media (width >= 48rem) {
+  .prose :is(p, li) {
+    text-wrap: pretty;
+  }
 }
 
 /* Crisp tabular numerals across dates, counts, and tables. */
@@ -374,12 +363,13 @@
 
   .page-cv .prose table:first-of-type td:nth-child(1) {
     width: 7rem;
+    font-size: 1.0625rem;
     padding-inline-end: 1rem;
   }
 
   .page-cv .prose table:first-of-type td:nth-child(2) {
-    width: 11.5rem;
-    font-size: 1.125rem;
+    width: 12rem;
+    font-size: 1.25rem;
     padding-inline-end: 1rem;
   }
 }
@@ -407,7 +397,7 @@
 
 @media (width >= 40rem) {
   .page-cv .prose table:first-of-type td:nth-child(3) {
-    font-size: 1.125rem;
+    font-size: 1.1875rem;
   }
 }
 
@@ -430,7 +420,7 @@
 .cv-skills {
   margin-block: 1rem 1.5rem;
   font-family: var(--font-display);
-  font-size: 1.125rem;
+  font-size: 1.1875rem;
 }
 
 .cv-skills-row {
@@ -511,7 +501,7 @@
   font-size: 1.1875rem;
   font-weight: 600;
   line-height: 1.35;
-  color: var(--color-strong);
+  color: var(--color-text);
 }
 
 .cv-skills-value {
@@ -563,9 +553,9 @@
   .reel-year-head {
     grid-column: 1;
     margin-bottom: 0;
-    padding-top: 0.5625rem;
-    font-size: 1.125rem;
-    line-height: 1.35;
+    padding-top: 0.375rem;
+    font-size: 1.375rem;
+    line-height: 1.25;
   }
 
   .reel-row {
@@ -589,21 +579,23 @@
   transition: color 150ms ease;
 }
 
-.reel-title:hover,
-.reel-title:hover .reel-event {
+.reel-title:hover {
   color: var(--color-primary);
 }
 
-/* Event or show name inside a talk title: present, but the title leads. */
+/* Event or show, below the title so every title starts on the same edge. */
 .reel-event {
+  grid-column: 2;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.4;
   color: var(--color-muted);
-  transition: color 150ms ease;
 }
 
 @media (width >= 64rem) {
   .reel-title {
-    font-size: 1.125rem;
-    line-height: 1.35;
+    font-size: 1.25rem;
+    line-height: 1.3;
   }
 }
 
@@ -611,7 +603,8 @@
   font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 600;
-  order: -1;
+  grid-column: 1;
+  grid-row: 1;
   color: var(--color-muted);
 }
 

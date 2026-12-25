@@ -1,32 +1,29 @@
 {{/*
-  Two-column list page on the 8/4 grid: the post timeline on the left, a sticky category rail on the right.
+  List page: title, categories as one quiet line, then the post timeline on the full container width.
   Phones get the categories as a full-width disclosure row.
 */}}
-<div>{{ partial "page-title.html" .Page }}</div>
+{{ partial "page-title.html" .Page }}
 
-<div class="mt-3 lg:hidden">
-  <details class="group">
-    <summary class="flex w-full cursor-pointer list-none items-center justify-between border-y border-line py-2.5 font-display text-[1rem] font-semibold text-[#e0e0e0] transition-colors hover:text-strong [&::-webkit-details-marker]:hidden">
-      <span>
-        {{- if .Active -}}
-        {{ i18n "category" }}: {{ .Active }}
-        {{- else -}}
-        {{ i18n "filterByCategory" }}
-        {{- end -}}
-      </span>
-      <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4 shrink-0 text-primary transition-transform group-open:rotate-180"><path d="M3.5 6L8 10.5L12.5 6" stroke-linecap="square" /></svg>
-    </summary>
-    <div class="pb-3">
-      {{ partial "category-list.html" (dict "Page" .Page "Active" .Active "Title" false "ShowAll" true) }}
-    </div>
-  </details>
+<div class="mt-6 hidden lg:block">
+  {{ partial "category-list.html" (dict "Page" .Page "Active" .Active "Title" false "ShowAll" true "Inline" true) }}
 </div>
 
-<div class="mt-6 grid items-start gap-x-10 lg:mt-12 lg:grid-cols-12 lg:gap-x-12">
-  <div class="lg:col-span-8">
-    {{ partial "post-list.html" (dict "Pages" .Pages "Years" true) }}
+<details class="group mt-3 lg:hidden">
+  <summary class="flex w-full cursor-pointer list-none items-center justify-between border-y border-line py-2.5 font-display text-[1rem] font-semibold text-[#e0e0e0] transition-colors hover:text-strong [&::-webkit-details-marker]:hidden">
+    <span>
+      {{- if .Active -}}
+      {{ i18n "category" }}: {{ .Active }}
+      {{- else -}}
+      {{ i18n "filterByCategory" }}
+      {{- end -}}
+    </span>
+    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4 shrink-0 text-primary transition-transform group-open:rotate-180"><path d="M3.5 6L8 10.5L12.5 6" stroke-linecap="square" /></svg>
+  </summary>
+  <div class="pb-3">
+    {{ partial "category-list.html" (dict "Page" .Page "Active" .Active "Title" false "ShowAll" true) }}
   </div>
-  <aside class="sticky top-8 hidden pt-1.5 lg:col-span-4 lg:block">
-    {{ partial "category-list.html" (dict "Page" .Page "Active" .Active "ShowAll" true) }}
-  </aside>
+</details>
+
+<div class="mt-6 lg:mt-14">
+  {{ partial "post-list.html" (dict "Pages" .Pages "Years" true) }}
 </div>

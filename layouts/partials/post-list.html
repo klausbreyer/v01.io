@@ -15,7 +15,7 @@
     <h2 class="year-label">{{ .Key }}</h2>
     <ul class="font-display">
       {{/* Walk the original list: GroupByDate reorders posts that share a date. */}}
-      {{ range $pages }}{{ if eq (.Date.Format "2006") $year }}{{ partial "post-row.html" (dict "Page" . "Format" (i18n "dateShort")) }}{{ end }}{{ end }}
+      {{ range $pages }}{{ if eq (.Date.Format "2006") $year }}{{ partial "post-row.html" (dict "Page" . "Format" (i18n "dateShort") "Large" true) }}{{ end }}{{ end }}
     </ul>
   </div>
   {{ end }}

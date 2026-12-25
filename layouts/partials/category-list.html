@@ -1,13 +1,15 @@
 {{/*
   Category index. The count sits right after its label, so no rule is needed to connect the two.
-  Accepts the page context, or a dict with Page, Active, Title (show heading) and ShowAll (adds "All posts").
+  Accepts the page context, or a dict with Page, Active, Title (show heading),
+  ShowAll (adds "All posts") and Inline (one wrapping line instead of columns).
 */}}
-{{ $page := . }}{{ $active := "" }}{{ $title := true }}{{ $showAll := false }}
+{{ $page := . }}{{ $active := "" }}{{ $title := true }}{{ $showAll := false }}{{ $inline := false }}
 {{ if reflect.IsMap . }}
   {{ $page = .Page }}
   {{ $active = .Active }}
   {{ if isset . "Title" }}{{ $title = .Title }}{{ end }}
   {{ if isset . "ShowAll" }}{{ $showAll = .ShowAll }}{{ end }}
+  {{ $inline = .Inline | default false }}
 {{ end }}
 {{ $items := slice }}
 {{ if $showAll }}
@@ -20,7 +22,7 @@
 {{ end }}
 <nav aria-label="{{ i18n "categories" }}">
   {{ if $title }}<h2 class="section-title">{{ i18n "categories" }}</h2>{{ end }}
-  <ul class="grid grid-cols-2 gap-x-6 font-display text-[1.125rem] {{ if $title }}mt-3 lg:mt-[1.0625rem] lg:grid-cols-1{{ end }}">
+  <ul class="font-display text-[1.125rem] {{ if $inline }}flex flex-wrap gap-x-6 gap-y-1{{ else }}grid grid-cols-2 gap-x-6{{ if $title }} mt-3 lg:mt-[1.0625rem] lg:grid-cols-1{{ end }}{{ end }}">
     {{ range $items }}
     <li>
       <a href="{{ .URL }}" class="group flex items-baseline gap-x-2 py-2 leading-[1.3] lg:py-[0.3125rem]" {{ if .Active }}aria-current="page"{{ end }}>

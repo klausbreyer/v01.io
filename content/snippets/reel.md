@@ -3,36 +3,44 @@
 <ul class="not-prose reel-list">
   <li class="reel-year-head">2026</li>
   <li class="reel-row">
-    <a class="reel-title" href="/posts/2026/12/din-agentic-ai/">DIN Agentic AI Standardization - Skip the Protocol, Standardize the Trust</a>
+    <a class="reel-title" href="/posts/2026/12/din-agentic-ai/">Skip the Protocol, Standardize the Trust</a>
+    <span class="reel-event">DIN Agentic AI Standardization</span>
     <span class="reel-lang">DE</span>
   </li>
   <li class="reel-row">
-    <a class="reel-title" href="/posts/2026/11/codetalks/"><span class="reel-event">code.talks Hamburg:</span> AI Is Breaking Down Silos - A Field Guide to Transforming Teams</a>
+    <a class="reel-title" href="/posts/2026/11/codetalks/">AI Is Breaking Down Silos - A Field Guide to Transforming Teams</a>
+    <span class="reel-event">code.talks Hamburg</span>
     <span class="reel-lang">EN</span>
   </li>
   <li class="reel-year-head">2025</li>
   <li class="reel-row">
-    <a class="reel-title" href="/posts/2025/11/mlweek/"><span class="reel-event">ML Week Europe:</span> Bridging the AI-UX Gap in B2B SaaS through Interdisciplinary Collaboration</a>
+    <a class="reel-title" href="/posts/2025/11/mlweek/">Bridging the AI-UX Gap in B2B SaaS through Interdisciplinary Collaboration</a>
+    <span class="reel-event">ML Week Europe</span>
     <span class="reel-lang">EN</span>
   </li>
   <li class="reel-row">
-    <a class="reel-title" href="/posts/2025/11/codetalks/"><span class="reel-event">CodeTalks Hamburg:</span> Move Fast and Break Silos - Interdisciplinary Teams That Work</a>
+    <a class="reel-title" href="/posts/2025/11/codetalks/">Move Fast and Break Silos - Interdisciplinary Teams That Work</a>
+    <span class="reel-event">CodeTalks Hamburg</span>
     <span class="reel-lang">EN</span>
   </li>
   <li class="reel-row">
-    <a class="reel-title" href="/posts/2025/09/agileprague/"><span class="reel-event">Agile Prague 2025:</span> Tickets Create Silos</a>
+    <a class="reel-title" href="/posts/2025/09/agileprague/">Tickets Create Silos</a>
+    <span class="reel-event">Agile Prague 2025</span>
     <span class="reel-lang">EN</span>
   </li>
   <li class="reel-row">
-    <a class="reel-title" href="/de/posts/2025/09/working-products/"><span class="reel-event">Working Products 2025:</span> Warum Tickets Silos schaffen und echte Kollaboration verhindern - und wie es besser geht</a>
+    <a class="reel-title" href="/de/posts/2025/09/working-products/">Warum Tickets Silos schaffen und echte Kollaboration verhindern - und wie es besser geht</a>
+    <span class="reel-event">Working Products 2025</span>
     <span class="reel-lang">DE</span>
   </li>
   <li class="reel-row">
-    <a class="reel-title" href="/posts/2025/06/alphalist-distributed-yet-focused/"><span class="reel-event">alphalist:</span> Distributed, Yet Focused - High-Impact Remote Teams</a>
+    <a class="reel-title" href="/posts/2025/06/alphalist-distributed-yet-focused/">Distributed, Yet Focused - High-Impact Remote Teams</a>
+    <span class="reel-event">alphalist</span>
     <span class="reel-lang">EN</span>
   </li>
   <li class="reel-row">
-    <a class="reel-title" href="/posts/2025/02/alphalist-move-fast-break-silos/"><span class="reel-event">alphalist:</span> Move Fast and Break Silos - Leading Interdisciplinary Teams and Organizations</a>
+    <a class="reel-title" href="/posts/2025/02/alphalist-move-fast-break-silos/">Move Fast and Break Silos - Leading Interdisciplinary Teams and Organizations</a>
+    <span class="reel-event">alphalist</span>
     <span class="reel-lang">EN</span>
   </li>
   <li class="reel-year-head">2023</li>
@@ -42,11 +50,13 @@
   </li>
   <li class="reel-year-head">2022</li>
   <li class="reel-row">
-    <a class="reel-title" href="https://www.youtube.com/watch?v=XEnrFbR2qso" target="_blank" rel="noopener">From Scrum to Shape Up - Grey Areas During Transit <span class="reel-event">(Shape Up Practitioners Meetup)</span></a>
+    <a class="reel-title" href="https://www.youtube.com/watch?v=XEnrFbR2qso" target="_blank" rel="noopener">From Scrum to Shape Up - Grey Areas During Transit</a>
+    <span class="reel-event">Shape Up Practitioners Meetup</span>
     <span class="reel-lang">EN</span>
   </li>
   <li class="reel-row">
-    <a class="reel-title" href="https://www.youtube.com/watch?v=cUTvxNkUQrg" target="_blank" rel="noopener">Shape Up Experiments for a Scrum Team <span class="reel-event">(CTO Craft Conference)</span></a>
+    <a class="reel-title" href="https://www.youtube.com/watch?v=cUTvxNkUQrg" target="_blank" rel="noopener">Shape Up Experiments for a Scrum Team</a>
+    <span class="reel-event">CTO Craft Conference</span>
     <span class="reel-lang">EN</span>
   </li>
   <li class="reel-year-head">2015</li>
@@ -101,27 +111,33 @@
 <ul class="not-prose reel-list">
   <li class="reel-year-head">2025</li>
   <li class="reel-row">
-    <a class="reel-title" href="/de/posts/2025/08/meinscrumistkaputt/"><span class="reel-event">Mein Scrum ist kaputt! Folge 138:</span> Shape Up (mit Klaus Breyer)</a>
+    <a class="reel-title" href="/de/posts/2025/08/meinscrumistkaputt/">Shape Up (mit Klaus Breyer)</a>
+    <span class="reel-event">Mein Scrum ist kaputt! Folge 138</span>
     <span class="reel-lang">DE</span>
   </li>
   <li class="reel-row">
-    <a class="reel-title" href="/posts/2025/07/techlead-journal-move-fast-break-silos/"><span class="reel-event">Tech Lead Journal - #224</span> Move Fast, Break Silos: Leadership for Interdisciplinary Teams</a>
+    <a class="reel-title" href="/posts/2025/07/techlead-journal-move-fast-break-silos/">Move Fast, Break Silos: Leadership for Interdisciplinary Teams</a>
+    <span class="reel-event">Tech Lead Journal - #224</span>
     <span class="reel-lang">EN</span>
   </li>
   <li class="reel-row">
-    <a class="reel-title" href="/de/posts/2025/03/pixels-profits-edding-goes-tech/"><span class="reel-event">Pixels + Profit:</span> Stifte waren gestern, Edding goes Tech</a>
+    <a class="reel-title" href="/de/posts/2025/03/pixels-profits-edding-goes-tech/">Stifte waren gestern, Edding goes Tech</a>
+    <span class="reel-event">Pixels + Profit</span>
     <span class="reel-lang">DE</span>
   </li>
   <li class="reel-row">
-    <a class="reel-title" href="/posts/2025/03/agileway-agile-prague/"><span class="reel-event">#AgileWay:</span> Interdisciplinary Teams</a>
+    <a class="reel-title" href="/posts/2025/03/agileway-agile-prague/">Interdisciplinary Teams</a>
+    <span class="reel-event">#AgileWay</span>
     <span class="reel-lang">EN</span>
   </li>
   <li class="reel-row">
-    <a class="reel-title" href="/de/posts/2025/02/systemisch-agil/"><span class="reel-event">Systemisch - Agil:</span> Agile für interdisziplinäre Teams</a>
+    <a class="reel-title" href="/de/posts/2025/02/systemisch-agil/">Agile für interdisziplinäre Teams</a>
+    <span class="reel-event">Systemisch - Agil</span>
     <span class="reel-lang">DE</span>
   </li>
   <li class="reel-row">
-    <a class="reel-title" href="/de/posts/2025/01/product-masterclass-edding/"><span class="reel-event">Product Masterclass:</span> B2B SaaS bei edding - mit interdisziplinären Teams</a>
+    <a class="reel-title" href="/de/posts/2025/01/product-masterclass-edding/">B2B SaaS bei edding - mit interdisziplinären Teams</a>
+    <span class="reel-event">Product Masterclass</span>
     <span class="reel-lang">DE</span>
   </li>
   <li class="reel-row">
@@ -150,7 +166,8 @@
 <ul class="not-prose reel-list">
   <li class="reel-year-head">2014</li>
   <li class="reel-row">
-    <a class="reel-title" href="/posts/2015/01/practical-guide-facebook-development/">Praxishandbuch Facebook Programmierung <span class="reel-event">(O'Reilly)</span></a>
+    <a class="reel-title" href="/posts/2015/01/practical-guide-facebook-development/">Praxishandbuch Facebook Programmierung</a>
+    <span class="reel-event">O'Reilly</span>
     <span class="reel-lang">DE</span>
   </li>
 </ul>
