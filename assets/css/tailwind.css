@@ -163,12 +163,12 @@
   max-width: 42.5rem;
 }
 
-/* Media stays locked cleanly inside the 8-column reading track so figures never invade the sidebar rail. */
+/* Media stays inside the reading track, so figures never invade the sidebar rail. */
 @utility media {
   margin-block: 2rem !important;
 }
 
-/* Standalone markdown figures fill the full 8-column track with consistent spacing and quiet captions. */
+/* Standalone markdown figures fill the reading track with consistent spacing and quiet captions. */
 .prose > figure.prose-figure,
 .prose > p:has(> img) {
   max-width: none;
@@ -225,7 +225,7 @@
   white-space: nowrap;
 }
 
-/* Raw video embeds follow the same clean 8-column track as images. */
+/* Raw video embeds follow the same track as images. */
 .prose > video {
   display: block;
   width: 100%;

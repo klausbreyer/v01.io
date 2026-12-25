@@ -1,9 +1,9 @@
 {{ define "head" }} {{ partial "meta.html" . }} {{ end }} {{ define "main" }}
 
 {{/*
-  Home, unified 8/4 12-column grid shared with Blog, Categories, Articles, Speaking, CV, and Footer:
-  1. intro and bio (8 cols) with a portrait locked to the 4-col sidebar track on desktop,
-     and a deliberate wide editorial portrait below the headline on mobile;
+  Home, 8/4 grid shared with Articles, Speaking, CV and the footer:
+  1. intro and bio (8 cols) with a portrait in the 4-col sidebar track on desktop,
+     and a small portrait next to the headline on phones;
   2. latest posts (8 cols) and the category index (4 cols), separated by space alone.
 */}}
 {{ $posts := partial "visible-posts.html" .Site.RegularPages }}

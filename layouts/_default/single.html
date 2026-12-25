@@ -1,8 +1,8 @@
 {{ define "head" }} {{ partial "meta.html" . }} {{ end }} {{ define "main" }}
 
 {{/*
-  Single page (Article, CV, Speaking): unified 8/4 12-column grid shared with Home, Blog, and Categories.
-  All text, tables, code blocks, and images live cleanly inside the 8-column main track so the
+  Single page (Article, CV, Speaking): 8/4 grid shared with Home and the footer.
+  All text, tables, code blocks, and images share one reading track (42.5rem) in the 8 main columns, so the
   sticky "On this page" 4-column rail never collides with content on scroll.
 */}}
 {{ $isPost := eq .Type "posts" }}
@@ -23,7 +23,7 @@
 
   <div class="{{ if $isPost }}mt-2.5 sm:mt-4{{ else if $hasToc }}mt-4 lg:mt-10{{ else }}mt-6 lg:mt-10{{ end }} grid items-start gap-x-10 gap-y-6 lg:grid-cols-12 lg:gap-x-12">
     <div class="reading-track min-w-0 lg:col-span-8">
-      {{/* Metadata row for blog posts: stays aligned to the 8-column reading track on the same top line as the desktop TOC. */}}
+      {{/* Metadata row for blog posts: stays in the reading track on the same top line as the desktop TOC. */}}
       {{ if $isPost }}
       <ul class="flex flex-wrap items-baseline gap-x-4 gap-y-1 font-display text-[1.125rem] text-muted print:hidden">
         <li>
