@@ -1,11 +1,12 @@
 {{/*
   Bookshelf cover wall on the same year gutter as the blog timeline.
-  Covers keep their natural ratio, fill the column width and share a baseline per row.
+  Covers keep their natural ratio, fill the column width and share a baseline per row. Subgrid makes each row as
+  tall as its tallest cover, so the year lines up with the top of the shelf.
 */}}
 {{ range (.Pages.GroupByDate "2006") }}
-<section class="year-group">
+<section class="year-group book-year">
   <h2 class="year-label">{{ .Key }}</h2>
-  <ul class="grid grid-cols-3 gap-x-3 gap-y-7 sm:grid-cols-4 sm:gap-x-5 md:grid-cols-5 lg:grid-cols-6 lg:gap-x-6 lg:gap-y-10">
+  <ul class="grid grid-cols-3 gap-x-3 sm:grid-cols-4 sm:gap-x-5 md:grid-cols-5 lg:grid-cols-6 lg:gap-x-6">
     {{ range .Pages.ByTitle }}
     {{ $page := . }}
     {{ $image := "" }}
@@ -22,9 +23,9 @@
     {{ $isFallback := eq $image "" }}
     {{ $isLandscapeNote := in $image "shaping-enterprise" }}
     {{ if and (eq $authors "") $isLandscapeNote }}{{ $authors = "Michael Backes" }}{{ end }}
-    <li>
-      <a href="{{ .RelPermalink }}" class="group block font-display">
-        <div class="relative flex aspect-[5/8] w-full items-end justify-start">
+    <li class="row-span-2 grid grid-cols-1 grid-rows-subgrid">
+      <a href="{{ .RelPermalink }}" class="group row-span-2 grid grid-cols-1 grid-rows-subgrid gap-y-0 font-display">
+        <div class="self-end">
           {{ if $isFallback }}
           {{/* Typographic fallback jacket: reads as an intentional editorial cover with title only. */}}
           <div class="flex aspect-[2/3] w-full flex-col justify-between bg-[#171717] p-2 text-left sm:p-3.5 outline outline-1 -outline-offset-1 outline-white/[0.2] transition-colors group-hover:outline-primary/60">
@@ -47,14 +48,16 @@
             src="{{ $image }}"
             alt=""
             loading="lazy"
-            class="h-auto w-full max-h-full object-contain outline outline-1 -outline-offset-1 outline-white/[0.14] transition-opacity duration-150 group-hover:opacity-85"
+            class="block h-auto w-full outline outline-1 -outline-offset-1 outline-white/[0.14] transition-opacity duration-150 group-hover:opacity-85"
           />
           {{ end }}
         </div>
+        <div class="pb-8 lg:pb-10">
         <h3 class="mt-2 text-[0.9375rem] font-semibold leading-[1.25] text-title text-pretty wrap-break-word transition-colors group-hover:text-primary sm:mt-3 sm:text-[1.0625rem]">{{ $title }}</h3>
         {{ with $authors }}
         <p class="mt-0.5 truncate text-[0.875rem] font-semibold leading-snug text-muted sm:mt-1 sm:text-[0.9375rem]">{{ . }}</p>
         {{ end }}
+        </div>
       </a>
     </li>
     {{ end }}
