@@ -2,8 +2,10 @@
   Bookshelf cover wall on the same year gutter as the blog timeline.
   Covers keep their natural ratio and share a baseline per row. Subgrid makes each row as tall as its tallest cover,
   so the year lines up with the top of the shelf.
+  While the newest year holds one or two books, they open the page larger, with the start of the review beside them.
 */}}
-{{ range .Pages.GroupByDate "2006" }}
+{{ range $group, $_ := .Pages.GroupByDate "2006" }}
+{{ $feature := and (eq $group 0) (le (len .Pages) 2) }}
 <section class="year-group book-year">
   <h2 class="year-label">{{ .Key }}</h2>
   <ul class="grid grid-cols-3 gap-x-3 sm:grid-cols-4 sm:gap-x-5 md:grid-cols-5 lg:grid-cols-6 lg:gap-x-6">
@@ -23,9 +25,9 @@
     {{ $isFallback := eq $image "" }}
     {{ $isLandscapeNote := in $image "shaping-enterprise" }}
     {{ if and (eq $authors "") $isLandscapeNote }}{{ $authors = "Michael Backes" }}{{ end }}
-    <li class="row-span-2 grid grid-cols-1 grid-rows-subgrid">
-      <a href="{{ .RelPermalink }}" class="group row-span-2 grid grid-cols-1 grid-rows-subgrid gap-y-0 font-display">
-        <div class="self-end">
+    <li class="{{ if $feature }}book-feature{{ else }}row-span-2 grid grid-cols-1 grid-rows-subgrid{{ end }}">
+      <a href="{{ .RelPermalink }}" class="group font-display {{ if not $feature }}row-span-2 grid grid-cols-1 grid-rows-subgrid gap-y-0{{ end }}">
+        <div{{ if not $feature }} class="self-end"{{ end }}>
           {{ if $isFallback }}
           {{/* Typographic fallback jacket: reads as an intentional editorial cover with title only. */}}
           <div class="flex aspect-[2/3] w-full flex-col justify-between bg-[#171717] p-2 text-left sm:p-3.5 outline outline-1 -outline-offset-1 outline-white/[0.2] transition-colors group-hover:outline-primary/60">
@@ -52,11 +54,14 @@
           />
           {{ end }}
         </div>
-        <div class="pb-7 lg:pb-9">
+        <div class="pb-9">
         <h3 class="mt-2 text-[0.9375rem] font-semibold leading-[1.25] text-title text-pretty wrap-break-word transition-colors group-hover:text-primary sm:mt-3 sm:text-[1.0625rem]">{{ $title }}</h3>
         {{ with $authors }}
         <p class="mt-0.5 truncate text-[0.875rem] font-semibold leading-snug text-muted sm:mt-1 sm:text-[0.9375rem]">{{ . }}</p>
         {{ end }}
+        {{ if $feature }}{{ with index (findRE `(?s)<p>.*?</p>` $page.Content 1) 0 }}
+        <p class="book-excerpt">{{/* The first two sentences. */}}{{ index (findRE `(?s)^.*?[.!?](?:\s.*?[.!?])?(?:\s|$)` (. | plainify | htmlUnescape) 1) 0 }}</p>
+        {{ end }}{{ end }}
         </div>
       </a>
     </li>

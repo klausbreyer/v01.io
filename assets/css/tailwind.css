@@ -12,7 +12,7 @@
   --color-strong: #ffffff;
   --color-title: #f0f0f0;
   --color-text: #d8d8d8;
-  --color-muted: #b0b0b0;
+  --color-muted: #b8b8b8;
 
   /* Signature brand red: loud on purpose for header, links, CTAs, active markers, and hover accents. */
   --color-primary: #f43f5e;
@@ -118,7 +118,7 @@
     & + & {
       margin-top: 3rem;
     }
-    grid-template-columns: 5.75rem minmax(0, 1fr);
+    grid-template-columns: 6.75rem minmax(0, 1fr);
     gap: 1.25rem;
   }
 }
@@ -136,6 +136,48 @@
     /* Cap height of the year meets the top edge of the covers. */
     & > h2.year-label {
       margin-top: -0.3125rem;
+    }
+  }
+}
+
+/* Newest book(s): larger cover, caption and the start of the review beside it. */
+@utility book-feature {
+  grid-column: 1 / -1;
+  & > a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: 1rem;
+    padding-bottom: 2rem;
+  }
+  & h3 {
+    margin-top: 0;
+    font-weight: 700;
+    font-size: 1.375rem;
+    line-height: 1.15;
+  }
+  & .book-excerpt {
+    margin-top: 0.625rem;
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-text);
+  }
+  @media (width >= 64rem) {
+    & > a {
+      grid-template-columns: 13.5rem minmax(0, 27rem);
+      column-gap: 2rem;
+    }
+    & h3 {
+      font-size: 1.875rem;
+    }
+    & h3 + p {
+      margin-top: 0.375rem;
+      font-size: 1.125rem;
+    }
+    & .book-excerpt {
+      margin-top: 1rem;
+      font-size: 1.125rem;
+      line-height: 1.6;
     }
   }
 }
@@ -379,7 +421,7 @@
   }
 
   .page-cv .prose table:first-of-type td:nth-child(1) {
-    width: 7rem;
+    width: 8rem;
     padding-inline-end: 1rem;
   }
 
@@ -454,14 +496,14 @@
 
 @media (width >= 40rem) {
   .cv-skills-row {
-    grid-template-columns: 7rem minmax(0, 1fr);
+    grid-template-columns: 8rem minmax(0, 1fr);
     align-items: baseline;
   }
 }
 
 .cv-skills-label {
   color: var(--color-strong);
-  font-size: 1rem;
+  font-size: 1.125rem;
   font-weight: 700;
   padding-inline-end: 0.75rem;
   white-space: nowrap;
@@ -479,13 +521,10 @@
 
 .page-cv .prose > ul > li:has(> p) {
   margin-block: 2.5rem;
+  font-size: 1.125rem;
+  line-height: 1.65;
 }
 
-/* One serif size on the whole CV. */
-.page-cv .prose {
-  font-size: 1.125rem;
-  line-height: 1.6;
-}
 
 .page-cv .prose > ul > li > p {
   margin-block: 0;
@@ -501,7 +540,7 @@
 @media (width >= 40rem) {
   .page-cv .prose > ul > li:has(> .cv-years) {
     display: grid;
-    grid-template-columns: 7rem minmax(0, 1fr);
+    grid-template-columns: 8rem minmax(0, 1fr);
     align-items: baseline;
   }
 
@@ -524,7 +563,7 @@
 }
 
 .page-cv .prose > ul > li > .cv-role {
-  margin-bottom: 0.625rem;
+  margin-bottom: 0.75rem;
   font-family: var(--font-display);
   font-size: 1.1875rem;
   font-weight: 600;
@@ -563,13 +602,17 @@
 }
 
 .reel-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 1rem;
   padding-block: 0.5625rem;
   line-height: 1.3;
 }
 
 @media (width >= 64rem) {
   .reel-list {
-    grid-template-columns: 5.75rem minmax(0, 1fr);
+    grid-template-columns: 6.75rem minmax(0, 1fr);
     column-gap: 1.25rem;
   }
 
@@ -607,7 +650,7 @@
   color: var(--color-primary);
 }
 
-/* Event and language share one line below the title, so every title starts on the same edge. */
+/* The event sits below the title. The language always sits at the right edge of the first line. */
 .reel-event,
 .reel-lang {
   font-size: 1.0625rem;
@@ -616,23 +659,23 @@
   color: var(--color-muted);
 }
 
-.reel-event::after {
-  content: ",";
+.reel-event {
+  grid-row: 2;
 }
 
-/* Without an event, the language follows the title, so no line holds only a language code. */
-.reel-row:not(:has(.reel-event)) > .reel-title {
-  display: inline;
+.reel-lang {
+  grid-column: 2;
+  grid-row: 1;
 }
 
-.reel-row:not(:has(.reel-event)) > .reel-lang {
-  margin-inline-start: 0.375rem;
-}
-
+/* The two newest years of each list lead: older titles are one step smaller. */
 @media (width >= 64rem) {
   .reel-title {
     font-size: 1.25rem;
-    line-height: 1.3;
+  }
+
+  .reel-year-head ~ .reel-year-head ~ .reel-year-head ~ .reel-row .reel-title {
+    font-size: 1.125rem;
   }
 }
 
