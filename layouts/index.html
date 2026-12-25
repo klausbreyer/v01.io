@@ -48,7 +48,7 @@
   <div class="mt-8 lg:mt-16">
     <div class="grid items-start gap-x-10 gap-y-10 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-12">
       <div class="lg:col-span-8">
-        {{ partial "post-list.html" (dict "Title" (i18n "latestPosts") "Pages" (first 10 $posts) "MobileLimit" 5 "More" "/posts/") }}
+        {{ partial "post-list.html" (dict "Title" (i18n "latestPosts") "Pages" (first 10 $posts) "MobileLimit" 5 "More" ("/posts/" | relLangURL)) }}
       </div>
       <div class="lg:col-span-4">{{ partial "category-list.html" . }}</div>
     </div>

@@ -81,7 +81,7 @@
           Every caption gets a link to the full-size image. It is added here and not in the image render hook,
           so summaries, meta descriptions and RSS stay free of interface text.
         */}}
-        {{ $zoom := printf `$1<span>$3</span><a class="figure-zoom" href="$2" target="_blank" rel="noopener">%s</a></figcaption>` (i18n "enlarge") }}
+        {{ $zoom := printf `$1<span>$3</span><a class="figure-zoom" href="$2" target="_blank" rel="noopener">%s<span class="sr-only">: $3</span></a></figcaption>` (i18n "enlarge") }}
         {{ .Content | replaceRE `<video([^>]*)\bautoplay\b` `<video${1}controls` | replaceRE `(?s)(<figure class="prose-figure">\s*<a href="([^"]*)"[^>]*>\s*<img[^>]*>\s*</a>\s*<figcaption>)(.*?)</figcaption>` $zoom | safeHTML }}
         {{ end }}
       </div>
