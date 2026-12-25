@@ -1,6 +1,6 @@
 {{/*
-  Category index: flush-left name aligned with the heading and sharing the exact first-row baseline
-  with the adjacent post list. On mobile 2-column grids, counts sit right next to their label (gap-2).
+  Category index. A narrow column keeps each count close to its label, so no rule is needed to connect the two.
+  Accepts the page context, or a dict with Page, Active, Title (show heading) and ShowAll (adds "All posts").
 */}}
 {{ $page := . }}{{ $active := "" }}{{ $title := true }}{{ $showAll := false }}
 {{ if reflect.IsMap . }}
@@ -9,41 +9,25 @@
   {{ if isset . "Title" }}{{ $title = .Title }}{{ end }}
   {{ if isset . "ShowAll" }}{{ $showAll = .ShowAll }}{{ end }}
 {{ end }}
-{{ $allPosts := partial "visible-posts.html" $page.Site.RegularPages }}
-<nav aria-label="Categories">
-  {{ if $title }}
-  <h2 class="pb-3 font-display text-[1.375rem] font-bold leading-none tracking-[-0.01em] text-strong lg:text-[1.5rem]">Categories</h2>
+{{ $items := slice }}
+{{ if $showAll }}
+  {{ $items = $items | append (dict "Name" "All posts" "URL" ("/posts/" | relLangURL) "Count" (len (partial "visible-posts.html" $page.Site.RegularPages)) "Active" (eq $active "")) }}
+{{ end }}
+{{ range $page.Site.Taxonomies.categories.Alphabetical }}
+  {{ if ne (lower .Page.Title) "bookshelf" }}
+  {{ $items = $items | append (dict "Name" .Page.Title "URL" .Page.RelPermalink "Count" .Count "Active" (eq .Page.Title $active)) }}
   {{ end }}
-  <ul class="grid grid-cols-2 gap-x-10 border-t border-line pt-1.5 font-display text-[1rem] {{ if $title }}lg:grid-cols-1 lg:gap-x-0 lg:pt-2{{ end }}">
-    {{ if $showAll }}
-    {{ $isAll := eq $active "" }}
-    <li class="col-span-2 lg:col-span-1">
-      <a
-        href='{{ "/posts/" | relLangURL }}'
-        class="group relative flex items-baseline justify-between gap-x-3 py-1.5 transition-colors {{ if $title }}lg:py-1.5 lg:leading-[1.35]{{ end }} {{ if $isAll }}lg:before:absolute lg:before:-left-3 lg:before:top-1/2 lg:before:h-3.5 lg:before:w-[2px] lg:before:-translate-y-1/2 lg:before:bg-primary{{ end }}"
-        {{ if $isAll }}aria-current="page"{{ end }}
-      >
-        <span class="transition-colors {{ if $isAll }}font-bold text-strong underline decoration-primary decoration-[1.5px] underline-offset-[0.22em] lg:no-underline{{ else }}font-semibold text-[#d4d4d4] group-hover:text-primary{{ end }}">All posts</span>
-        <span class="shrink-0 text-[0.9375rem] font-semibold tabular-nums transition-colors {{ if $isAll }}text-strong{{ else }}text-muted group-hover:text-[#d0d0d0]{{ end }}">{{ len $allPosts }}</span>
-      </a>
-    </li>
-    {{ end }}
-    {{ range $page.Site.Taxonomies.categories.Alphabetical }}
-    {{ if ne (lower .Page.Title) "bookshelf" }}
-    {{ $is := eq .Page.Title $active }}
+{{ end }}
+<nav aria-label="Categories">
+  {{ if $title }}<h2 class="section-title">Categories</h2>{{ end }}
+  <ul class="grid grid-cols-2 gap-x-6 font-display text-[1.125rem] {{ if $title }}mt-3 lg:mt-[1.0625rem] lg:w-44 lg:grid-cols-1{{ end }}">
+    {{ range $items }}
     <li>
-      <a
-        href="{{ .Page.RelPermalink }}"
-        class="group relative flex items-baseline justify-between gap-x-3 py-1.5 transition-colors {{ if $title }}lg:py-1.5 lg:leading-[1.35]{{ end }} {{ if $is }}lg:before:absolute lg:before:-left-3 lg:before:top-1/2 lg:before:h-3.5 lg:before:w-[2px] lg:before:-translate-y-1/2 lg:before:bg-primary{{ end }}"
-        {{ if $is }}aria-current="page"{{ end }}
-      >
-        <span class="truncate transition-colors {{ if $is }}font-bold text-strong underline decoration-primary decoration-[1.5px] underline-offset-[0.22em] lg:no-underline{{ else }}font-semibold text-[#d4d4d4] group-hover:text-primary{{ end }}">
-          {{ .Page.Title }}
-        </span>
-        <span class="shrink-0 text-[0.9375rem] font-semibold tabular-nums transition-colors {{ if $is }}text-strong{{ else }}text-muted group-hover:text-[#d0d0d0]{{ end }}">{{ .Count }}</span>
+      <a href="{{ .URL }}" class="group flex items-baseline gap-x-2 py-2 leading-[1.3] lg:justify-between lg:py-[0.3125rem]" {{ if .Active }}aria-current="page"{{ end }}>
+        <span class="font-semibold transition-colors {{ if .Active }}rail-active text-strong{{ else }}text-text group-hover:text-primary{{ end }}">{{ .Name }}</span>
+        <span class="text-[0.9375rem] font-medium tabular-nums text-muted">{{ .Count }}</span>
       </a>
     </li>
-    {{ end }}
     {{ end }}
   </ul>
 </nav>

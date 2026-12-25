@@ -1,11 +1,11 @@
 {{/*
-  Site header: bold uppercase brand wordmark and navigation in signature red, anchored to a crisp bottom hairline.
+  Site header: bold uppercase brand wordmark and navigation in signature red, without a rule so the page starts calm.
   Desktop: name left, bold uppercase navigation right on one architectural bar.
   Phones: bold uppercase name above full-height bold navigation items so touch targets stay generous.
-  Active section turns crisp white with a 2px red indicator bar seated directly on the header bottom rule.
+  The active section turns white with a 2px red underline.
 */}}
 {{ $current := .RelPermalink }}
-<header class="border-b border-line font-display font-bold uppercase print:border-0">
+<header class="font-display font-bold uppercase">
   <div class="container-site flex flex-col sm:flex-row sm:items-stretch sm:justify-between sm:gap-x-6 print:px-0 print:py-0">
     <a
       lang="en"
@@ -23,7 +23,7 @@
           <a
             lang="en"
             href="{{ .URL }}"
-            class="relative flex items-center py-2.5 leading-none transition-colors sm:py-4 {{ if $active }}text-strong after:absolute after:inset-x-0 after:bottom-[-1px] after:h-[2px] after:bg-primary{{ else }}text-primary hover:text-strong{{ end }}"
+            class="relative flex items-center py-2.5 leading-none transition-colors sm:py-4 {{ if $active }}text-strong after:absolute after:inset-x-0 after:bottom-1 after:h-[2px] after:bg-primary sm:after:bottom-3{{ else }}text-primary hover:text-strong{{ end }}"
             {{ if $active }}aria-current="page"{{ end }}
           >{{ .Name }}</a>
         </li>

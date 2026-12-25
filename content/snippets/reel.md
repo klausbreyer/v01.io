@@ -51,7 +51,7 @@
   </li>
   <li class="reel-year-head">2015</li>
   <li class="reel-row">
-    <a class="reel-title" href="http://de.slideshare.net/klausbreyer/prototyping-digitaler-geschftsmodelle-bertragen-auf-marketing-pr" target="_blank" rel="noopener">Prototyping digitaler Geschäftsmodelle - Übertragen auf Marketing / PR</a>
+    <a class="reel-title" href="http://de.slideshare.net/klausbreyer/prototyping-digitaler-geschftsmodelle-bertragen-auf-marketing-pr" target="_blank" rel="noopener">Prototyping digitaler Geschäftsmodelle - Übertragen auf Marketing&nbsp;/&nbsp;PR</a>
     <span class="reel-lang">DE</span>
   </li>
   <li class="reel-row">

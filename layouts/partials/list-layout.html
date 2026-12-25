@@ -1,6 +1,6 @@
 {{/*
-  Two-column list page on the unified 8/4 grid: post rows on the left, sticky category rail on the right.
-  Phones get a full-width disclosure row with a trailing + / - indicator so it is immediately unmistakable.
+  Two-column list page on a 9/3 split, so most titles fit on one line: the post timeline on the left, a sticky category rail on the right.
+  Phones get the categories as a full-width disclosure row.
 */}}
 <div>{{ partial "page-title.html" .Page }}</div>
 
@@ -16,17 +16,17 @@
       </span>
       <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4 shrink-0 text-primary transition-transform group-open:rotate-180"><path d="M3.5 6L8 10.5L12.5 6" stroke-linecap="square" /></svg>
     </summary>
-    <div class="pb-3 pt-2 [&_nav_ul]:border-t-0 [&_nav_ul]:pt-0">
+    <div class="pb-3">
       {{ partial "category-list.html" (dict "Page" .Page "Active" .Active "Title" false "ShowAll" true) }}
     </div>
   </details>
 </div>
 
-<div class="mt-6 grid items-start gap-x-10 lg:mt-10 lg:grid-cols-12 lg:gap-x-12">
-  <div class="lg:col-span-8">
+<div class="mt-6 grid items-start gap-x-10 lg:mt-12 lg:grid-cols-12 lg:gap-x-12">
+  <div class="lg:col-span-9">
     {{ partial "post-list.html" (dict "Pages" .Pages "Years" true) }}
   </div>
-  <aside class="sticky top-8 hidden lg:col-span-4 lg:block [&_nav_ul]:border-t-line-strong">
+  <aside class="sticky top-8 hidden pt-1.5 lg:col-span-3 lg:block">
     {{ partial "category-list.html" (dict "Page" .Page "Active" .Active "ShowAll" true) }}
   </aside>
 </div>
