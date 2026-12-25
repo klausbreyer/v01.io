@@ -10,8 +10,9 @@
   --color-line: #1f1f1f;
   --color-line-strong: #333333;
   --color-strong: #ffffff;
-  --color-text: #dedede;
-  --color-muted: #aeaeae;
+  --color-title: #f0f0f0;
+  --color-text: #d8d8d8;
+  --color-muted: #b8b8b8;
 
   /* Signature brand red: loud on purpose for header, links, CTAs, active markers, and hover accents. */
   --color-primary: #f43f5e;
@@ -29,7 +30,7 @@
   /* Calibrated fluid type scale tuned for bold Rajdhani display headings + calm ~65ch serif prose. */
   --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
-  --text-base: clamp(1.0625rem, 1.01rem + 0.2vw, 1.1875rem);
+  --text-base: clamp(1.125rem, 1.07rem + 0.22vw, 1.25rem);
   --text-lg: clamp(1.25rem, 1.12rem + 0.35vw, 1.45rem);
   --text-xl: clamp(1.375rem, 1.24rem + 0.5vw, 1.65rem);
   --text-2xl: clamp(1.625rem, 1.42rem + 0.8vw, 2.125rem);
@@ -40,7 +41,7 @@
 /* One shared 12-column container across header, hero, articles, lists, bookshelf, speaking, CV, and footer. */
 @utility container-site {
   width: 100%;
-  max-width: 70rem;
+  max-width: 74rem;
   margin-inline: auto;
   padding-inline: 1.25rem;
   @media (width >= 48rem) {
@@ -48,25 +49,179 @@
   }
 }
 
-/* Reading measure matches the exact 8-of-12 column track (41.333rem = 661px inside 70rem container). */
-@utility measure {
-  max-width: 41.333rem;
+/* Page, hero and section headings share one weight and tracking; only the size changes. */
+@utility page-title {
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: var(--color-strong);
+  text-wrap: balance;
+  /* Desktop titles use the full container width before they wrap. */
+  @media (width >= 64rem) {
+    text-wrap: pretty;
+  }
 }
 
-/* Media stays locked cleanly inside the 8-column reading track so figures never invade the sidebar rail. */
+@utility page-title-post {
+  font-size: clamp(2rem, 1.62rem + 1.7vw, 3.125rem);
+}
+
+@utility hero-title {
+  font-size: clamp(2.125rem, 1.32rem + 3.3vw, 4rem);
+  line-height: 1.02;
+  @media (width >= 64rem) {
+    text-wrap: balance;
+  }
+}
+
+@utility section-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--color-strong);
+}
+
+/* Text link in interface copy. */
+@utility ui-link {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--color-primary) 60%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: color 150ms ease;
+  &:hover {
+    color: var(--color-strong);
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Active entry in a sidebar or filter list. */
+@utility rail-active {
+  text-decoration: underline;
+  text-decoration-color: var(--color-primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+/* Timeline group: the year sits in a sticky left gutter on desktop and above its entries on phones. */
+@utility year-group {
+  display: grid;
+  gap: 0.375rem;
+  & + & {
+    margin-top: 2.25rem;
+  }
+  @media (width >= 64rem) {
+    & + & {
+      margin-top: 2.5rem;
+    }
+    grid-template-columns: 6.75rem minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+/* Book years: captions bring their own bottom space, so the group gap only adds the rest. */
+@utility book-year {
+  row-gap: 0.625rem;
+  & + & {
+    margin-top: 1rem;
+  }
+  @media (width >= 64rem) {
+    & + & {
+      margin-top: 1.75rem;
+    }
+    /* Cap height of the year meets the top edge of the covers. */
+    & > h2.year-label {
+      margin-top: -0.3125rem;
+    }
+  }
+}
+
+/* Newest book(s): the cover keeps its shelf column, the title and the start of the review stand beside it. */
+@utility book-feature {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  & > a {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    grid-template-rows: auto 1fr;
+    padding-bottom: 1.75rem;
+  }
+  & > a > div + div {
+    grid-column: 2 / -1;
+    padding-bottom: 0;
+  }
+  & h3 {
+    margin-top: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  & h3 + p {
+    margin-top: 0.25rem;
+    font-size: 1.0625rem;
+  }
+  & .book-excerpt {
+    grid-column: 1 / -1;
+    margin-top: 1rem;
+    font-family: var(--font-serif);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--color-text);
+  }
+  @media (width >= 40rem) {
+    & > a > div:first-child {
+      grid-row: 1 / 3;
+    }
+    & .book-excerpt {
+      grid-column: 2 / -1;
+      max-width: 34rem;
+      margin-top: 0.875rem;
+      font-size: 1.125rem;
+      line-height: 1.6;
+    }
+  }
+  @media (width >= 64rem) {
+    & h3 {
+      font-size: 1.875rem;
+    }
+  }
+}
+
+@utility year-label {
+  align-self: start;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.625rem;
+  color: var(--color-strong);
+  font-variant-numeric: tabular-nums;
+  .year-group > & {
+    @media (width >= 64rem) {
+      position: sticky;
+      top: 2rem;
+      margin-top: 0.625rem;
+      font-size: 1.5rem;
+    }
+  }
+}
+
+/* Single pages: text, figures, tables and the metadata row share this one width (about 72 characters). */
+@utility reading-track {
+  max-width: 42.5rem;
+}
+
+/* Media stays inside the reading track, so figures never invade the sidebar rail. */
 @utility media {
   margin-block: 2rem !important;
 }
 
-/* Align prose measure cleanly to the full 8-column reading track (~66-70ch) so metadata, text, figures, and code share one right edge. */
-.prose > p:not(.media):not(:has(> img)),
-.prose > ul:not(.reel-list),
-.prose > ol,
-.prose > blockquote {
-  max-width: 41.333rem;
-}
-
-/* Standalone markdown figures fill the full 8-column track with consistent spacing and quiet captions. */
+/* Standalone markdown figures fill the reading track with consistent spacing and quiet captions. */
 .prose > figure.prose-figure,
 .prose > p:has(> img) {
   max-width: none;
@@ -102,15 +257,28 @@
 }
 
 .prose > figure.prose-figure > figcaption {
-  margin-top: 0.625rem;
+  margin-top: 0.75rem;
   font-family: var(--font-display);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 500;
   line-height: 1.4;
-  color: #b8b8b8;
+  color: var(--color-muted);
 }
 
-/* Raw video embeds follow the same clean 8-column track as images. */
+/* Wide diagrams scale down to the column, so every caption offers the full-size image on its first line. */
+.prose > figure.prose-figure > figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.prose .figure-zoom {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Raw video embeds follow the same track as images. */
 .prose > video {
   display: block;
   width: 100%;
@@ -165,6 +333,19 @@
   text-decoration-skip-ink: auto;
 }
 
+/* Long URLs break instead of widening the page on phones. */
+.prose,
+.page-title {
+  overflow-wrap: break-word;
+}
+
+/* Avoid single last words, but only where lines are long enough to rebalance quietly. */
+@media (width >= 48rem) {
+  .prose :is(p, li) {
+    text-wrap: pretty;
+  }
+}
+
 /* Crisp tabular numerals across dates, counts, and tables. */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
@@ -210,22 +391,39 @@
 */
 .page-cv .prose table:first-of-type {
   table-layout: auto;
-  border-top: 1px solid var(--color-line);
 }
 
 .page-cv .prose table:first-of-type td:nth-child(1) {
-  color: #a3a3a3;
-  font-size: 0.9375rem;
+  color: var(--color-muted);
+  font-size: 1rem;
   font-weight: 600;
   padding-inline-end: 0.75rem;
 }
 
 .page-cv .prose table:first-of-type td:nth-child(2) {
-  font-size: 1rem;
+  font-size: 1.125rem;
   font-weight: 700;
   color: var(--color-strong);
   padding-inline-start: 0;
   padding-inline-end: 0.75rem;
+}
+
+/* Phones: years on the left, company with the role stacked below it. */
+@media (width < 40rem) {
+  .page-cv .prose table:first-of-type tr {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    align-items: baseline;
+    margin-bottom: 1rem;
+  }
+
+  .page-cv .prose table:first-of-type td {
+    padding-block: 0;
+  }
+
+  .page-cv .prose table:first-of-type td:nth-child(3) {
+    grid-column: 2;
+  }
 }
 
 @media (width >= 40rem) {
@@ -234,13 +432,14 @@
   }
 
   .page-cv .prose table:first-of-type td:nth-child(1) {
-    width: 6.25rem;
+    width: 8rem;
+    font-size: 1.0625rem;
     padding-inline-end: 1rem;
   }
 
   .page-cv .prose table:first-of-type td:nth-child(2) {
-    width: 10.5rem;
-    font-size: 1.0625rem;
+    width: 12rem;
+    font-size: 1.25rem;
     padding-inline-end: 1rem;
   }
 }
@@ -260,44 +459,129 @@
 
 .page-cv .prose table:first-of-type td:nth-child(3) {
   font-size: 1rem;
-  color: #b4b4b4;
+  color: var(--color-text);
   font-weight: 500;
   padding-inline-start: 0;
   padding-inline-end: 0;
 }
 
-.page-cv .prose table:first-of-type tbody tr:last-child td {
-  border-bottom: 1px solid var(--color-line);
+@media (width >= 40rem) {
+  .page-cv .prose table:first-of-type td:nth-child(3) {
+    font-size: 1.1875rem;
+  }
+}
+
+/* The timeline is a list, not a data table: space separates the rows, not rules. */
+.page-cv .prose table:first-of-type tr {
+  border: 0;
+}
+
+.page-cv .prose table:first-of-type td {
+  line-height: 1.35;
+}
+
+@media (width >= 40rem) {
+  .page-cv .prose table:first-of-type td {
+    padding-block: 0.4375rem;
+  }
 }
 
 /* Compact labeled skills grid on CV, sharing the exact 8rem first-column axis with Timeline. */
 .cv-skills {
-  margin-block: 1.25rem 1.5rem;
-  border-top: 1px solid var(--color-line);
+  margin-block: 1rem 1.5rem;
   font-family: var(--font-display);
-  font-size: 1.03125rem;
+  font-size: 1.0625rem;
+}
+
+@media (width >= 40rem) {
+  .cv-skills {
+    font-size: 1.125rem;
+  }
 }
 
 .cv-skills-row {
   display: grid;
   grid-template-columns: 1fr;
   gap: 0.125rem 0;
-  padding-block: 0.6rem;
-  border-bottom: 1px solid var(--color-line);
+  padding-block: 0.4375rem;
 }
 
 @media (width >= 40rem) {
   .cv-skills-row {
-    grid-template-columns: 6.25rem minmax(0, 1fr);
+    grid-template-columns: 8rem minmax(0, 1fr);
     align-items: baseline;
   }
 }
 
 .cv-skills-label {
-  color: #a3a3a3;
-  font-size: 0.9375rem;
+  color: var(--color-strong);
+  font-size: 1.125rem;
+  font-weight: 700;
+  padding-inline-end: 0.75rem;
+  white-space: nowrap;
+}
+
+/* CV roles read as entries, not as a bullet wall. */
+.page-cv .prose > ul {
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+.page-cv .prose > ul > li {
+  padding-inline-start: 0;
+}
+
+.page-cv .prose > ul > li:has(> p) {
+  margin-block: 2.5rem;
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+
+.page-cv .prose > ul > li > p {
+  margin-block: 0;
+}
+
+.page-cv .cv-years {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
   font-weight: 600;
-  padding-inline-end: 1rem;
+  color: var(--color-muted);
+}
+
+@media (width >= 40rem) {
+  .page-cv .prose > ul > li:has(> .cv-years) {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+
+  .page-cv .prose > ul > li > p:not(.cv-years) {
+    grid-column: 2;
+  }
+}
+
+.page-cv .prose > ul > li > .cv-company {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.1875rem;
+  line-height: 1.3;
+  color: var(--color-strong);
+}
+
+.page-cv .cv-company a {
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+}
+
+.page-cv .prose > ul > li > .cv-role {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text);
 }
 
 .cv-skills-value {
@@ -306,45 +590,70 @@
   line-height: 1.4;
 }
 
-/* Year-grouped hairline-row grammar for Podcasts, Talks, and Book (clear hierarchy under H2 sections). */
+/* Talks and podcasts use the blog's year gutter. The markup is one flat list, so the grid places it. */
 .reel-list {
+  display: grid;
+  row-gap: 0;
   list-style: none;
-  margin: 1rem 0 2.25rem;
+  margin: 1.25rem 0 3rem;
   padding: 0;
   font-family: var(--font-display);
 }
 
 .reel-year-head {
-  padding-top: 1.75rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--color-line-strong);
-  font-size: 1.1875rem;
+  margin-top: 2rem;
+  margin-bottom: 0.25rem;
+  font-size: 1.375rem;
   font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.01em;
+  line-height: 1.625rem;
   color: var(--color-strong);
   font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1;
 }
 
 .reel-year-head:first-child {
-  padding-top: 0.25rem;
+  margin-top: 0;
 }
 
 .reel-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
-  column-gap: 1.25rem;
-  padding-block: 0.6875rem;
-  border-bottom: 1px solid var(--color-line);
+  column-gap: 1.5rem;
+  padding-block: 0.5625rem;
+  line-height: 1.3;
+}
+
+@media (width >= 64rem) {
+  .reel-list {
+    grid-template-columns: 6.75rem minmax(0, 1fr);
+    column-gap: 1.25rem;
+  }
+
+  .reel-year-head {
+    grid-column: 1;
+    margin-bottom: 0;
+    padding-top: 0.3125rem;
+    font-size: 1.375rem;
+    line-height: 1.25;
+  }
+
+  .reel-row {
+    grid-column: 2;
+    padding-block: 0.5rem;
+  }
+
+  /* The first entry of a year carries the same group gap as its year. */
+  .reel-year-head:not(:first-child) + .reel-row {
+    margin-top: 1.5rem;
+  }
 }
 
 .reel-title {
-  color: #ededed;
-  font-size: 1.125rem;
+  display: block;
+  color: var(--color-title);
+  font-size: 1.1875rem;
   font-weight: 600;
-  line-height: 1.32;
+  line-height: 1.3;
   text-wrap: pretty;
   text-decoration: none;
   transition: color 150ms ease;
@@ -354,14 +663,22 @@
   color: var(--color-primary);
 }
 
+/* The event sits below the title. The language always sits at the right edge of the first line. */
+.reel-event,
 .reel-lang {
-  font-family: var(--font-display);
-  font-size: 0.875rem;
+  font-size: 1.0625rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  line-height: 1.45;
   color: var(--color-muted);
-  font-variant-numeric: tabular-nums;
+}
+
+.reel-event {
+  grid-row: 2;
+}
+
+.reel-lang {
+  grid-column: 2;
+  grid-row: 1;
 }
 
 /* Speaking hero photo: tight bottom rhythm and desaturated stage tone matching the portrait. */
@@ -386,26 +703,25 @@
 }
 
 .page-speaking .prose > h2:first-of-type {
-  margin-top: 2rem;
+  margin-top: 3rem;
 }
 
-/* Quiet Table of Contents rail on desktop articles, CV, and Speaking (shares exact heading scale with Categories). */
+/* Quiet Table of Contents rail on desktop articles, CV, and Speaking (shares its heading and active marker with Categories). */
 .article-toc nav#TableOfContents > ul {
   list-style: none;
   margin: 0;
-  padding: 0.5rem 0 0;
-  border-top: 1px solid var(--color-line);
+  padding: 0;
 }
 
 .article-toc nav#TableOfContents > ul > li > a {
   position: relative;
   display: block;
-  padding-block: 0.375rem;
+  padding-block: 0.4375rem;
   font-family: var(--font-display);
-  font-size: 1.03125rem;
+  font-size: 1.125rem;
   font-weight: 600;
-  line-height: 1.32;
-  color: #d4d4d4;
+  line-height: 1.25;
+  color: var(--color-muted);
   text-decoration: none;
   transition: color 150ms ease;
 }
@@ -416,17 +732,8 @@
 
 .article-toc nav#TableOfContents > ul > li > a.is-active {
   color: var(--color-strong);
-}
-
-.article-toc nav#TableOfContents > ul > li > a.is-active::before {
-  content: "";
-  position: absolute;
-  left: -0.75rem;
-  top: 50%;
-  height: 0.875rem;
-  width: 2px;
-  transform: translateY(-50%);
-  background-color: var(--color-primary);
+  text-decoration: underline 2px var(--color-primary);
+  text-underline-offset: 0.3em;
 }
 
 .article-toc nav#TableOfContents ul ul {
@@ -439,7 +746,8 @@
     scrollbar-gutter: stable;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
+    /* Subpixel glyph positions: without them, Rajdhani shows gaps such as "CT O" at small sizes on Linux. */
+    text-rendering: geometricPrecision;
   }
   ::selection {
     background: var(--color-primary);
@@ -505,6 +813,21 @@
 }
 
 @media print {
+  /* Paper is white: flip the text colors once instead of per element. */
+  :root {
+    --color-bg: #ffffff;
+    --color-strong: #000000;
+    --color-title: #000000;
+    --color-text: #000000;
+    --color-muted: #444444;
+  }
+  /* Never leave a heading or an entry's headline alone at the end of a page. */
+  .prose :is(h2, h3, h4),
+  .cv-years,
+  .cv-company,
+  .cv-role {
+    break-after: avoid;
+  }
   .prose h1 a[href^="#"],
   .prose h2 a[href^="#"],
   .prose h3 a[href^="#"],

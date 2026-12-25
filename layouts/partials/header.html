@@ -1,11 +1,12 @@
 {{/*
-  Site header: bold uppercase brand wordmark and navigation in signature red, anchored to a crisp bottom hairline.
-  Desktop: name left, bold uppercase navigation right on one architectural bar.
+  Site header: bold uppercase brand wordmark and navigation in signature red, without a rule so the page starts calm.
+  Desktop: name left, bold uppercase navigation right on one bar; from xl up it spans the sidebar column.
   Phones: bold uppercase name above full-height bold navigation items so touch targets stay generous.
-  Active section turns crisp white with a 2px red indicator bar seated directly on the header bottom rule.
+  The active section turns white with a 2px red underline.
 */}}
-{{ $current := .RelPermalink }}
-<header class="border-b border-line font-display font-bold uppercase print:border-0">
+{{/* German pages live under /de/ but belong to the same sections. */}}
+{{ $current := strings.TrimPrefix "/de" .RelPermalink }}
+<header class="font-display font-bold uppercase">
   <div class="container-site flex flex-col sm:flex-row sm:items-stretch sm:justify-between sm:gap-x-6 print:px-0 print:py-0">
     <a
       lang="en"
@@ -14,7 +15,7 @@
     >Klaus Breyer</a>
 
     <nav aria-label="Main" class="flex items-stretch print:hidden">
-      <ul class="flex items-stretch gap-x-5 text-[1.125rem] font-bold tracking-[0.02em] sm:gap-x-6 sm:text-[1.1875rem] lg:gap-x-7 lg:text-[1.25rem]">
+      <ul class="flex items-stretch gap-x-5 text-[1.125rem] font-bold tracking-[0.02em] sm:gap-x-6 sm:text-[1.1875rem] lg:gap-x-7 lg:text-[1.25rem] xl:w-84 xl:justify-between xl:gap-x-0">
         {{ range .Site.Menus.header }}
         {{ $isBlog := eq .URL "/posts/" }}
         {{ $isCategoryArchive := and (hasPrefix $current "/categories/") (not (hasPrefix $current "/categories/bookshelf/")) }}
@@ -23,8 +24,8 @@
           <a
             lang="en"
             href="{{ .URL }}"
-            class="relative flex items-center py-2.5 leading-none transition-colors sm:py-4 {{ if $active }}text-strong after:absolute after:inset-x-0 after:bottom-[-1px] after:h-[2px] after:bg-primary{{ else }}text-primary hover:text-strong{{ end }}"
-            {{ if $active }}aria-current="page"{{ end }}
+            class="relative flex items-center min-h-11 py-3 leading-none transition-colors sm:py-4 {{ if $active }}text-strong after:absolute after:inset-x-0 after:bottom-1 after:h-[2px] after:bg-primary sm:after:bottom-3{{ else }}text-primary hover:text-strong{{ end }}"
+            {{ if $active }}aria-current="{{ if eq $.RelPermalink .URL }}page{{ else }}true{{ end }}"{{ end }}
           >{{ .Name }}</a>
         </li>
         {{ end }}

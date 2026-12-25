@@ -1,20 +1,20 @@
 {{/*
-  End-of-page navigation for single pages: matches the exact 8-column reading track pixel-for-pixel.
+  End-of-page navigation for single pages: sits in the same 8 of 12 columns as the article.
 */}}
 {{ $posts := partial "visible-posts.html" .Site.RegularPages }}
-{{ $title := "Latest posts" }}
+{{ $title := i18n "latestPosts" }}
 {{ $list := $posts }}
 {{ $more := "/posts/" | relLangURL }}
-{{ $moreLabel := "All posts" }}
+{{ $moreLabel := i18n "allPosts" }}
 {{ if and .IsPage (eq .Type "posts") }}
   {{ $list = where $posts "Permalink" "ne" .Permalink }}
   {{ with .Params.categories }}
     {{ $cat := index . 0 }}
     {{ $same := where $list "Params.categories" "intersect" (slice $cat) }}
     {{ if $same }}
-      {{ $title = printf "More in %s" $cat }}
+      {{ $title = i18n "moreIn" $cat }}
       {{ $list = $same }}
-      {{ with $.Site.GetPage (printf "/categories/%s" ($cat | urlize)) }}{{ $more = .RelPermalink }}{{ $moreLabel = printf "All in %s" $cat }}{{ end }}
+      {{ with $.Site.GetPage (printf "/categories/%s" ($cat | urlize)) }}{{ $more = .RelPermalink }}{{ $moreLabel = i18n "allIn" $cat }}{{ end }}
     {{ end }}
   {{ end }}
 {{ end }}

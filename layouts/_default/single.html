@@ -1,8 +1,8 @@
 {{ define "head" }} {{ partial "meta.html" . }} {{ end }} {{ define "main" }}
 
 {{/*
-  Single page (Article, CV, Speaking): unified 8/4 12-column grid shared with Home, Blog, and Categories.
-  All text, tables, code blocks, and images live cleanly inside the 8-column main track so the
+  Single page (Article, CV, Speaking): 8/4 grid shared with Home and the footer.
+  All text, tables, code blocks, and images share one reading track (42.5rem) in the 8 main columns, so the
   sticky "On this page" 4-column rail never collides with content on scroll.
 */}}
 {{ $isPost := eq .Type "posts" }}
@@ -11,7 +11,7 @@
 {{ $hasToc := and (or $isPost $isCv $isSpeaking) (in .TableOfContents "<li") }}
 <article class='{{.File.Dir }} {{.File.BaseFileName}}{{ if $isSpeaking }} page-speaking{{ end }}{{ if $isCv }} page-cv{{ end }} container-site print:px-0'>
   <header>
-    <h1 class="font-display font-bold leading-[1.04] tracking-[-0.015em] text-strong print:text-black {{ if $isPost }}text-[2.125rem] sm:text-[2.5rem] lg:text-[2.75rem]{{ else }}text-4xl{{ end }}">{{ .Title }}</h1>
+    <h1 class="page-title print:text-black{{ if $isPost }} page-title-post{{ end }}">{{ partial "title-text.html" .Title }}</h1>
   </header>
 
   {{ $tocHtml := .TableOfContents }}
@@ -21,22 +21,22 @@
     {{ $tocHtml = .TableOfContents | replaceRE `(<a href="#timeline">Timeline</a></li>)` `$1<li><a href="#skills">Skills</a></li>` | safeHTML }}
   {{ end }}
 
-  <div class="{{ if $isPost }}mt-2.5 sm:mt-4{{ else if $hasToc }}mt-4 lg:mt-10{{ else }}mt-6 lg:mt-10{{ end }} grid items-start gap-x-10 gap-y-6 lg:grid-cols-12 lg:gap-x-12">
-    <div class="min-w-0 lg:col-span-8">
-      {{/* Metadata row for blog posts: stays aligned to the 8-column reading track on the same top line as the desktop TOC. */}}
+  <div class="{{ if $isPost }}mt-2.5 sm:mt-5{{ else if $hasToc }}mt-4 lg:mt-10{{ else }}mt-6 lg:mt-10{{ end }} grid items-start gap-x-10 gap-y-6 lg:grid-cols-12 lg:gap-x-12">
+    <div class="reading-track min-w-0 lg:col-span-8">
+      {{/* Metadata row for blog posts: stays in the reading track on the same top line as the desktop TOC. */}}
       {{ if $isPost }}
-      <ul class="flex flex-wrap items-baseline gap-x-4 gap-y-1 font-display text-[1rem] text-muted print:hidden">
+      <ul class="flex flex-wrap items-baseline gap-x-4 gap-y-1 font-display text-[1.125rem] text-muted print:hidden">
         <li>
-          <time class="font-semibold tabular-nums" datetime='{{ .Date.Format "2006-01-02" }}'>{{ .Date.Format "Jan 2, 2006" }}</time>
+          <time class="font-semibold tabular-nums" datetime='{{ .Date.Format "2006-01-02" }}'>{{ .Date | time.Format (i18n "dateLong") }}</time>
         </li>
         {{ range (.GetTerms "categories") }}
         <li>
-          <a lang="{{.Lang}}" href="{{ .RelPermalink }}" class="font-semibold text-primary underline decoration-primary/40 decoration-1 underline-offset-[0.22em] transition-colors hover:text-strong hover:decoration-strong">{{ .LinkTitle }}</a>
+          <a lang="{{.Lang}}" href="{{ .RelPermalink }}" class="ui-link font-semibold">{{ .LinkTitle }}</a>
         </li>
         {{ end }}
         {{ with .Params.Social }}
-        <li>
-          <a href="{{ . }}" target="_blank" rel="noopener" class="font-semibold text-primary underline decoration-primary/40 decoration-1 underline-offset-[0.22em] transition-colors hover:text-strong hover:decoration-strong">Discuss on LinkedIn</a>
+        <li class="ms-auto">
+          <a href="{{ . }}" target="_blank" rel="noopener" class="ui-link font-semibold">{{ i18n "discuss" }}</a>
         </li>
         {{ end }}
         {{ range (.GetTerms "tags") }}
@@ -45,8 +45,8 @@
         </li>
         {{ end }}
         {{ range .Translations }}
-        <li class="ms-auto">
-          <a lang="{{.Lang}}" href="{{ .RelPermalink }}" class="group inline-flex items-center gap-1 font-semibold text-primary transition-colors hover:text-strong"><span class="underline decoration-primary/40 decoration-1 underline-offset-[0.22em] group-hover:decoration-strong">{{ if eq .Lang "de" }}Auf Deutsch{{ else }}In English{{ end }}</span><span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">&rarr;</span></a>
+        <li{{ if not $.Params.Social }} class="ms-auto"{{ end }}>
+          <a lang="{{.Lang}}" href="{{ .RelPermalink }}" class="ui-link font-semibold">{{ if eq .Lang "de" }}Auf Deutsch{{ else }}In English{{ end }}</a>
         </li>
         {{ end }}
       </ul>
@@ -55,10 +55,10 @@
       {{ if $hasToc }}
       <details class="article-toc group {{ if $isPost }}mt-4{{ end }} border-y border-line lg:hidden print:hidden">
         <summary class="flex w-full cursor-pointer list-none items-center justify-between py-2.5 font-display text-[1rem] font-semibold text-[#e0e0e0] transition-colors hover:text-strong [&::-webkit-details-marker]:hidden">
-          <span>On this page</span>
+          <span>{{ i18n "onThisPage" }}</span>
           <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4 shrink-0 text-primary transition-transform group-open:rotate-180"><path d="M3.5 6L8 10.5L12.5 6" stroke-linecap="square" /></svg>
         </summary>
-        <div class="pb-3 [&_nav#TableOfContents>ul]:border-t-0 [&_nav#TableOfContents>ul]:pt-0">
+        <div class="pb-3">
           {{ $tocHtml }}
         </div>
       </details>
@@ -73,10 +73,16 @@
         */}}
         {{ $cvIntro := `<p>CPTO for B2B SaaS companies moving from a legacy product or first idea to product-market fit. Two startup exits, corporate startups for Voith and edding, now CPTO &amp; shareholder at <a href="https://myo.de">myo</a>. Based in Berlin, remote by default.</p><p>Reach out via <a href="mailto:kb@v01.io?subject=CV">Email</a> or <a href="https://www.linkedin.com/in/klaus-breyer/">LinkedIn</a>.</p>` }}
         {{ $skillsBlock := `<h2 id="skills">Skills</h2><div class="not-prose cv-skills"><div class="cv-skills-row"><span class="cv-skills-label">Product &amp; Org</span><span class="cv-skills-value">Product strategy, product operating model, Shape Up, org transformation</span></div><div class="cv-skills-row"><span class="cv-skills-label">Leadership</span><span class="cv-skills-value">Team building and hiring, remote leadership, IT strategy, exits</span></div><div class="cv-skills-row"><span class="cv-skills-label">Technology</span><span class="cv-skills-value">Elixir, TypeScript, Go, ML products, AI-assisted development</span></div></div>` }}
-        {{ .Content | replaceRE `(?s)^.*?(<h2 id="timeline")` (printf `%s$1` $cvIntro) | replaceRE `(<h2 id="founder--shareholder")` (printf `%s$1` $skillsBlock) | safeHTML }}
+        {{/* "Company - role: text (years)" in the Markdown renders as years in the timeline gutter, then company, role and text. */}}
+        {{ .Content | replaceRE `(?m)^<p>(.*?)[\s\x{00A0}]+-[\s\x{00A0}]+<strong>(.*?):</strong>[\s\x{00A0}]*(.*?)\s*\((\d{4}(?:\s?-\s?(?:\d{4}|Now))?)\)(\.?)</p>` `<p class="cv-years">$4</p><p class="cv-company">$1</p><p class="cv-role">$2</p><p>$3$5</p>` | replaceRE `(?s)^.*?(<h2 id="timeline")` (printf `%s$1` $cvIntro) | replaceRE `(<h2 id="founder--shareholder")` (printf `%s$1` $skillsBlock) | safeHTML }}
         {{ else }}
         {{/* Ensure inline demo videos expose native click-to-play controls instead of silent autoplay without controls. */}}
-        {{ .Content | replaceRE `<video([^>]*)\bautoplay\b` `<video${1}controls` | safeHTML }}
+        {{/*
+          Every caption gets a link to the full-size image. It is added here and not in the image render hook,
+          so summaries, meta descriptions and RSS stay free of interface text.
+        */}}
+        {{ $zoom := printf `$1<span>$3</span><a class="figure-zoom" href="$2" target="_blank" rel="noopener">%s<span class="sr-only">: $3</span></a></figcaption>` (i18n "enlarge") }}
+        {{ .Content | replaceRE `<video([^>]*)\bautoplay\b` `<video${1}controls` | replaceRE `(?s)(<figure class="prose-figure">\s*<a href="([^"]*)"[^>]*>\s*<img[^>]*>\s*</a>\s*<figcaption>)(.*?)</figcaption>` $zoom | safeHTML }}
         {{ end }}
       </div>
 
@@ -95,15 +101,15 @@
       </div>
       {{ end }}
 
-      <p class="mt-10 border-t border-line pt-5 font-display text-[1rem] font-medium text-muted print:hidden">
-        Found a typo?
-        <a target="_blank" rel="noopener" class="group ml-1 inline-flex items-center gap-1 font-semibold text-primary transition-colors hover:text-strong" href="{{.Site.Params.Repo}}{{.File.Dir}}{{.File.BaseFileName}}.{{.File.Ext}}"><span class="underline decoration-primary/40 decoration-1 underline-offset-[0.22em] group-hover:decoration-strong">Suggest an edit on GitHub</span><span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">&rarr;</span></a>
+      <p class="mt-12 font-display text-[1.125rem] font-semibold text-muted print:hidden">
+        {{ i18n "typo" }}
+        <a target="_blank" rel="noopener" class="ui-link ml-1 font-semibold" href="{{.Site.Params.Repo}}{{.File.Dir}}{{.File.BaseFileName}}.{{.File.Ext}}">{{ i18n "suggestEdit" }}</a>
       </p>
     </div>
 
     {{ if $hasToc }}
-    <aside aria-label="On this page" class="article-toc hidden lg:sticky lg:top-8 lg:col-span-4 lg:block print:hidden">
-      <p class="pb-3 font-display text-[1.375rem] font-bold leading-none tracking-[-0.01em] text-strong lg:text-[1.5rem]">On this page</p>
+    <aside aria-label="{{ i18n "onThisPage" }}" class="article-toc hidden lg:sticky lg:top-8 lg:col-span-4 lg:block print:hidden">
+      <p class="section-title mb-3 text-[1.25rem] leading-[1.625rem]">{{ i18n "onThisPage" }}</p>
       {{ $tocHtml }}
     </aside>
     <script>
@@ -114,9 +120,6 @@
           return { a: a, el: document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))) };
         }).filter(function (p) { return p.el; });
         if (!pairs.length) return;
-        if (pairs[0].el.getBoundingClientRect().top < window.innerHeight * 0.75) {
-          pairs[0].a.classList.add('is-active');
-        }
         var observer = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (!entry.isIntersecting) return;
