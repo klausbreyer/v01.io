@@ -152,8 +152,10 @@
     grid-template-rows: auto 1fr;
     padding-bottom: 1.75rem;
   }
+  /* Phones: title and author stand on the cover's baseline. */
   & > a > div + div {
     grid-column: 2 / -1;
+    align-self: end;
     padding-bottom: 0;
   }
   & h3 {
@@ -177,6 +179,9 @@
   @media (width >= 40rem) {
     & > a > div:first-child {
       grid-row: 1 / 3;
+    }
+    & > a > div + div {
+      align-self: start;
     }
     & .book-excerpt {
       grid-column: 2 / -1;
@@ -257,12 +262,12 @@
 }
 
 .prose > figure.prose-figure > figcaption {
-  margin-top: 0.625rem;
+  margin-top: 0.75rem;
   font-family: var(--font-display);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 500;
   line-height: 1.4;
-  color: #b8b8b8;
+  color: var(--color-muted);
 }
 
 /* Wide diagrams scale down to the column, so every caption offers the full-size image on its first line. */
@@ -433,6 +438,7 @@
 
   .page-cv .prose table:first-of-type td:nth-child(1) {
     width: 8rem;
+    font-size: 1.0625rem;
     padding-inline-end: 1rem;
   }
 
@@ -466,7 +472,7 @@
 
 @media (width >= 40rem) {
   .page-cv .prose table:first-of-type td:nth-child(3) {
-    font-size: 1.125rem;
+    font-size: 1.1875rem;
   }
 }
 
@@ -543,7 +549,7 @@
 
 .page-cv .cv-years {
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 1.0625rem;
   font-weight: 600;
   color: var(--color-muted);
 }
@@ -562,7 +568,7 @@
 
 .page-cv .prose > ul > li > .cv-company {
   font-family: var(--font-display);
-  font-size: 1.375rem;
+  font-size: 1.5rem;
   font-weight: 700;
   margin-bottom: 0.1875rem;
   line-height: 1.3;
@@ -666,7 +672,7 @@
 .reel-event,
 .reel-lang {
   font-size: 1.0625rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.45;
   color: var(--color-muted);
 }

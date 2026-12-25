@@ -21,7 +21,7 @@
     {{ $tocHtml = .TableOfContents | replaceRE `(<a href="#timeline">Timeline</a></li>)` `$1<li><a href="#skills">Skills</a></li>` | safeHTML }}
   {{ end }}
 
-  <div class="{{ if $isPost }}mt-2.5 sm:mt-4{{ else if $hasToc }}mt-4 lg:mt-10{{ else }}mt-6 lg:mt-10{{ end }} grid items-start gap-x-10 gap-y-6 lg:grid-cols-12 lg:gap-x-12">
+  <div class="{{ if $isPost }}mt-2.5 sm:mt-5{{ else if $hasToc }}mt-4 lg:mt-10{{ else }}mt-6 lg:mt-10{{ end }} grid items-start gap-x-10 gap-y-6 lg:grid-cols-12 lg:gap-x-12">
     <div class="reading-track min-w-0 lg:col-span-8">
       {{/* Metadata row for blog posts: stays in the reading track on the same top line as the desktop TOC. */}}
       {{ if $isPost }}
@@ -109,7 +109,7 @@
 
     {{ if $hasToc }}
     <aside aria-label="{{ i18n "onThisPage" }}" class="article-toc hidden lg:sticky lg:top-8 lg:col-span-4 lg:block print:hidden">
-      <p class="section-title mb-3">{{ i18n "onThisPage" }}</p>
+      <p class="section-title mb-3 text-[1.25rem] leading-[1.625rem]">{{ i18n "onThisPage" }}</p>
       {{ $tocHtml }}
     </aside>
     <script>

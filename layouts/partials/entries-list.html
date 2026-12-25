@@ -29,12 +29,10 @@
       <a href="{{ .RelPermalink }}" class="group font-display {{ if not $feature }}row-span-2 grid grid-cols-1 grid-rows-subgrid gap-y-0{{ end }}">
         <div{{ if not $feature }} class="self-end"{{ end }}>
           {{ if $isFallback }}
-          {{/* Typographic fallback jacket: reads as an intentional editorial cover with title only. */}}
-          <div class="flex aspect-[2/3] w-full flex-col justify-between bg-[#171717] p-2 text-left sm:p-3.5 outline outline-1 -outline-offset-1 outline-white/[0.2] transition-colors group-hover:outline-primary/60">
-            <div>
-              <span aria-hidden="true" class="block h-[2px] w-7 bg-primary"></span>
-              <p aria-hidden="true" class="mt-2 font-display text-[0.875rem] font-bold leading-[1.12] tracking-[-0.01em] text-strong text-pretty sm:text-[1.125rem]">{{ $title }}</p>
-            </div>
+          {{/* Books without artwork get a typographic jacket: title at the top, author at the foot. */}}
+          <div aria-hidden="true" class="flex aspect-[2/3] w-full flex-col justify-between bg-[#1c1c1c] p-2 outline outline-1 -outline-offset-1 outline-white/[0.2] sm:p-3.5">
+            <p class="border-t-2 border-primary pt-2 text-[1rem] font-bold leading-[1.1] tracking-[-0.01em] text-strong sm:pt-3 sm:text-[1.375rem]">{{ $title }}</p>
+            <p class="text-[0.8125rem] font-semibold leading-tight text-muted sm:text-[1rem]">{{ $authors }}</p>
           </div>
           {{ else if $isLandscapeNote }}
           <div class="aspect-[2/3] w-full overflow-hidden outline outline-1 -outline-offset-1 outline-white/[0.14] transition-colors group-hover:outline-primary/60">

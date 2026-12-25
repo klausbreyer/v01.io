@@ -22,12 +22,12 @@
 {{ end }}
 <nav aria-label="{{ i18n "categories" }}">
   {{ if $title }}<h2 class="section-title">{{ i18n "categories" }}</h2>{{ end }}
-  <ul class="font-display text-[1.125rem] {{ if $inline }}flex flex-wrap gap-x-7{{ else }}grid grid-cols-2 gap-x-6{{ if $title }} mt-3 lg:grid-cols-1{{ end }}{{ end }}">
+  <ul class="font-display text-[1.125rem] {{ if $inline }}flex flex-wrap gap-x-6{{ else }}grid grid-cols-2 gap-x-6{{ if $title }} mt-3 lg:grid-cols-1{{ end }}{{ end }}">
     {{ range $items }}
     <li>
-      <a href="{{ .URL }}" class="group flex items-baseline gap-x-2 py-2 leading-[1.625rem] lg:h-10 lg:py-[0.4375rem]" {{ if .Active }}aria-current="page"{{ end }}>
+      <a href="{{ .URL }}" class="group flex items-baseline gap-x-2 leading-[1.625rem] {{ if $inline }}py-[0.1875rem]{{ else }}py-2 lg:h-10 lg:py-[0.4375rem]{{ end }}" {{ if .Active }}aria-current="page"{{ end }}>
         <span class="font-semibold transition-colors {{ if .Active }}rail-active text-strong{{ else }}{{ if $inline }}text-muted{{ else }}text-text{{ end }} group-hover:text-primary{{ end }}">{{ .Name }}</span>
-        <span class="text-[0.9375rem] font-semibold tabular-nums text-[#929292]">{{ .Count }}</span>
+        <span class="text-[1rem] font-semibold tabular-nums text-[#a3a3a3]">{{ .Count }}</span>
       </a>
     </li>
     {{ end }}
