@@ -1,6 +1,6 @@
 {{/*
   Site header: bold uppercase brand wordmark and navigation in signature red, without a rule so the page starts calm.
-  Desktop: name left, bold uppercase navigation right on one architectural bar.
+  Desktop: name left, bold uppercase navigation right on one bar; from xl up it spans the sidebar column.
   Phones: bold uppercase name above full-height bold navigation items so touch targets stay generous.
   The active section turns white with a 2px red underline.
 */}}
@@ -15,7 +15,7 @@
     >Klaus Breyer</a>
 
     <nav aria-label="Main" class="flex items-stretch print:hidden">
-      <ul class="flex items-stretch gap-x-5 text-[1.125rem] font-bold tracking-[0.02em] sm:gap-x-6 sm:text-[1.1875rem] lg:gap-x-7 lg:text-[1.25rem]">
+      <ul class="flex items-stretch gap-x-5 text-[1.125rem] font-bold tracking-[0.02em] sm:gap-x-6 sm:text-[1.1875rem] lg:gap-x-7 lg:text-[1.25rem] xl:w-84 xl:justify-between xl:gap-x-0">
         {{ range .Site.Menus.header }}
         {{ $isBlog := eq .URL "/posts/" }}
         {{ $isCategoryArchive := and (hasPrefix $current "/categories/") (not (hasPrefix $current "/categories/bookshelf/")) }}

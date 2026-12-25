@@ -7,7 +7,7 @@
 <header class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2{{ if not $aside }} lg:grid lg:grid-cols-12 lg:gap-x-12{{ end }}">
   <h1 class="page-title lg:col-span-8">{{ $page.Title }}</h1>
   {{ with $aside }}
-  <span class="font-display text-[1.125rem] font-medium text-muted tabular-nums">{{ . }}</span>
+  <span class="font-display text-[1.125rem] font-semibold text-muted tabular-nums">{{ . }}</span>
   {{ else }}
   {{ range $page.Translations }}
   {{ $label := cond (eq .Lang "de") "Auf Deutsch" "In English" }}
