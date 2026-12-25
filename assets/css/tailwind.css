@@ -116,7 +116,7 @@
   }
   @media (width >= 64rem) {
     & + & {
-      margin-top: 3rem;
+      margin-top: 2.5rem;
     }
     grid-template-columns: 6.75rem minmax(0, 1fr);
     gap: 1.25rem;
@@ -140,44 +140,55 @@
   }
 }
 
-/* Newest book(s): larger cover, caption and the start of the review beside it. */
+/* Newest book(s): the cover keeps its shelf column, the title and the start of the review stand beside it. */
 @utility book-feature {
+  display: grid;
   grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   & > a {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    column-gap: 1rem;
-    padding-bottom: 2rem;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    grid-template-rows: auto 1fr;
+    padding-bottom: 1.75rem;
+  }
+  & > a > div + div {
+    grid-column: 2 / -1;
+    padding-bottom: 0;
   }
   & h3 {
     margin-top: 0;
+    font-size: 1.5rem;
     font-weight: 700;
-    font-size: 1.375rem;
     line-height: 1.15;
   }
+  & h3 + p {
+    margin-top: 0.25rem;
+    font-size: 1.0625rem;
+  }
   & .book-excerpt {
-    margin-top: 0.625rem;
+    grid-column: 1 / -1;
+    margin-top: 1rem;
     font-family: var(--font-serif);
-    font-size: 1rem;
-    line-height: 1.5;
+    font-size: 1.0625rem;
+    line-height: 1.55;
     color: var(--color-text);
   }
-  @media (width >= 64rem) {
-    & > a {
-      grid-template-columns: 13.5rem minmax(0, 27rem);
-      column-gap: 2rem;
-    }
-    & h3 {
-      font-size: 1.875rem;
-    }
-    & h3 + p {
-      margin-top: 0.375rem;
-      font-size: 1.125rem;
+  @media (width >= 40rem) {
+    & > a > div:first-child {
+      grid-row: 1 / 3;
     }
     & .book-excerpt {
-      margin-top: 1rem;
+      grid-column: 2 / -1;
+      max-width: 34rem;
+      margin-top: 0.875rem;
       font-size: 1.125rem;
       line-height: 1.6;
+    }
+  }
+  @media (width >= 64rem) {
+    & h3 {
+      font-size: 1.875rem;
     }
   }
 }
@@ -549,10 +560,11 @@
   }
 }
 
-.page-cv .cv-company {
+.page-cv .prose > ul > li > .cv-company {
   font-family: var(--font-display);
   font-size: 1.375rem;
   font-weight: 700;
+  margin-bottom: 0.1875rem;
   line-height: 1.3;
   color: var(--color-strong);
 }
@@ -605,7 +617,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
-  column-gap: 1rem;
+  column-gap: 1.5rem;
   padding-block: 0.5625rem;
   line-height: 1.3;
 }
@@ -619,7 +631,7 @@
   .reel-year-head {
     grid-column: 1;
     margin-bottom: 0;
-    padding-top: 0.375rem;
+    padding-top: 0.3125rem;
     font-size: 1.375rem;
     line-height: 1.25;
   }
@@ -666,17 +678,6 @@
 .reel-lang {
   grid-column: 2;
   grid-row: 1;
-}
-
-/* The two newest years of each list lead: older titles are one step smaller. */
-@media (width >= 64rem) {
-  .reel-title {
-    font-size: 1.25rem;
-  }
-
-  .reel-year-head ~ .reel-year-head ~ .reel-year-head ~ .reel-row .reel-title {
-    font-size: 1.125rem;
-  }
 }
 
 /* Speaking hero photo: tight bottom rhythm and desaturated stage tone matching the portrait. */

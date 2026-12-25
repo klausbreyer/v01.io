@@ -59,10 +59,10 @@
         {{ with $authors }}
         <p class="mt-0.5 truncate text-[0.875rem] font-semibold leading-snug text-muted sm:mt-1 sm:text-[0.9375rem]">{{ . }}</p>
         {{ end }}
+        </div>
         {{ if $feature }}{{ with index (findRE `(?s)<p>.*?</p>` $page.Content 1) 0 }}
         <p class="book-excerpt">{{/* The first two sentences. */}}{{ index (findRE `(?s)^.*?[.!?](?:\s.*?[.!?])?(?:\s|$)` (. | plainify | htmlUnescape) 1) 0 }}</p>
         {{ end }}{{ end }}
-        </div>
       </a>
     </li>
     {{ end }}
